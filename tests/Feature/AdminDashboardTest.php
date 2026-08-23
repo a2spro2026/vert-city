@@ -32,7 +32,6 @@ class AdminDashboardTest extends TestCase
             ->assertSee('Facturation')
             ->assertSee('Chantiers')
             ->assertSee('Suivi Monétaire')
-            ->assertSee('Personnel')
             ->assertSee('Projets')
             ->assertSee('Configuration');
     }
@@ -47,13 +46,26 @@ class AdminDashboardTest extends TestCase
             ->assertSee('Fiche Fournisseur');
 
         $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Bon Achats')
+            ->assertSee('Bon de Commande')
+            ->assertSee('Règlement Achats')
+            ->assertSee('Relevé Compte');
+
+        $this->actingAs($admin)
+            ->get(route('admin.chantiers.bons-commande'))
+            ->assertOk()
+            ->assertSee('Bon de Commande');
+
+        $this->actingAs($admin)
             ->get(route('admin.stock.produits'))
             ->assertOk()
             ->assertSee('Fiche Produit');
 
         $this->actingAs($admin)
-            ->get(route('admin.personnel.fiches'))
+            ->get(route('admin.configuration.utilisateurs'))
             ->assertOk()
-            ->assertSee('Fiche Personnel');
+            ->assertSee('Utilisateur');
     }
 }

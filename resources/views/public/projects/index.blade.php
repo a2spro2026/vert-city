@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $title.' — Vertcity')
+@section('title', $title.' — HASSOUNI-GROUPE')
 @section('meta-description', $subtitle)
 
 @section('content')

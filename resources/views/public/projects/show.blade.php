@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
-@section('title', $project->title.' — Vertcity')
-@section('meta-description', \Illuminate\Support\Str::limit($project->description ?: 'Découvrez ce projet immobilier Vertcity.', 155))
+@section('title', $project->title.' — HASSOUNI-GROUPE')
+@section('meta-description', \Illuminate\Support\Str::limit($project->description ?: 'Découvrez ce projet immobilier HASSOUNI-GROUPE.', 155))
 
 @section('content')
     <section class="relative min-h-[620px] overflow-hidden bg-[#153827]">

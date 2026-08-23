@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Administration') — Vertcity</title>
-    <link rel="icon" href="{{ asset('images/vertcity-logo.png') }}" type="image/png">
+    <title>@yield('title', 'Administration') — HASSOUNI-GROUPE</title>
+    <link rel="icon" href="{{ asset('images/hassouni-logo.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=dm-sans:400,500,600,700|outfit:400,500,600,700" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -21,12 +21,12 @@
             <div class="relative z-10 shrink-0 border-b border-white/10 bg-[#071018]/35 backdrop-blur-md">
                 <div class="flex items-center justify-between px-4 py-4 lg:block">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                        <span class="brand-emblem brand-emblem--admin h-11 w-11 shrink-0">
-                            <img src="{{ asset('images/vertcity-logo.png') }}" alt="Vertcity" class="h-full w-full object-contain" width="88" height="88">
+                        <span class="brand-emblem brand-emblem--admin brand-emblem--wide h-12 max-w-[150px] shrink-0">
+                            <img src="{{ asset('images/hassouni-logo.png') }}?v={{ filemtime(public_path('images/hassouni-logo.png')) }}" alt="Hassouni Groupe Immobilier" class="h-full w-auto max-w-full object-contain" width="1024" height="682">
                         </span>
                         <div>
-                            <p class="font-display text-lg font-bold leading-tight tracking-[0.12em]">VERT<span class="text-[#b8dc79]">CITY</span></p>
-                            <p class="text-[10px] leading-tight text-[#c9dfb0]/75">Construire aujourd'hui,<br>bâtir demain.</p>
+                            <p class="font-display text-xl font-bold leading-tight tracking-[0.08em]">HASSOUNI<span class="text-[#b8dc79]">-GROUPE</span></p>
+                            <p class="text-[10px] leading-tight text-[#c9dfb0]/75">Bâtir aujourd'hui,<br>valoriser demain.</p>
                         </div>
                     </a>
                     <details class="relative lg:hidden">

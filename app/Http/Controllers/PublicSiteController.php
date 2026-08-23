@@ -15,7 +15,15 @@ class PublicSiteController extends Controller
             ->take(6)
             ->get();
 
-        return view('public.home', compact('projects'));
+        $constructionSites = ConstructionSite::query()
+            ->with(['project', 'photos'])
+            ->where('is_published', true)
+            ->where('status', 'in_progress')
+            ->latest()
+            ->take(3)
+            ->get();
+
+        return view('public.home', compact('projects', 'constructionSites'));
     }
 
     public function newProjects(): View

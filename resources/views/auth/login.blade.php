@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Connexion — Vertcity</title>
-    <link rel="icon" href="{{ asset('images/vertcity-logo.png') }}" type="image/png">
+    <title>Connexion — HASSOUNI-GROUPE</title>
+    <link rel="icon" href="{{ asset('images/hassouni-logo.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=dm-sans:400,500,600,700|outfit:400,500,600,700|noto-kufi-arabic:400,600,700" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -19,7 +19,7 @@
                 <h1 class="heading-hero text-5xl leading-tight">Pilotez vos projets immobiliers en toute sérénité.</h1>
                 <p class="mt-6 text-lg leading-8 text-white/70 glow-soft">Une vue claire sur vos chantiers, fournisseurs, factures et charges.</p>
             </div>
-            <p class="relative text-sm text-white/40">© {{ date('Y') }} Vertcity</p>
+            <p class="relative text-sm text-white/40">© {{ date('Y') }} HASSOUNI-GROUPE</p>
         </section>
 
         <section class="flex items-center justify-center px-6 py-12 sm:px-12">

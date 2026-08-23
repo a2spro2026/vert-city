@@ -42,7 +42,7 @@
             'children' => [
                 ['route' => 'admin.fournisseurs.fiches', 'label' => 'Fiche Fournisseur', 'icon' => 'contact'],
                 ['route' => 'admin.fournisseurs.bons-achats', 'label' => 'Bon Achats', 'icon' => 'clipboard'],
-                ['route' => 'admin.fournisseurs.bons-commande', 'label' => 'Bon de Commande', 'icon' => 'check'],
+                ['route' => 'admin.chantiers.bons-commande', 'label' => 'Bon de Commande', 'icon' => 'check'],
                 ['route' => 'admin.fournisseurs.reglements', 'label' => 'Règlement Achats', 'icon' => 'banknote'],
                 ['route' => 'admin.fournisseurs.balance', 'label' => 'Balance', 'icon' => 'scale'],
                 ['route' => 'admin.fournisseurs.releve', 'label' => 'Relevé Compte', 'icon' => 'scroll'],
@@ -95,16 +95,6 @@
                 ['route' => 'admin.monetaire.charges', 'label' => 'Charge', 'icon' => 'wallet'],
                 ['route' => 'admin.monetaire.salaires', 'label' => 'Salaire', 'icon' => 'coins'],
                 ['route' => 'admin.monetaire.tresorerie', 'label' => 'Trésorerie', 'icon' => 'vault'],
-            ],
-        ],
-        [
-            'id' => 'personnel',
-            'label' => 'Personnel',
-            'icon' => 'users',
-            'accent' => 'from-teal-400/15 to-emerald-800/10',
-            'children' => [
-                ['route' => 'admin.personnel.fiches', 'label' => 'Fiche Personnel', 'icon' => 'contact'],
-                ['route' => 'admin.personnel.etat-paiement', 'label' => 'État Paiement', 'icon' => 'calendar'],
             ],
         ],
         [

@@ -16,7 +16,29 @@ class PublicSiteTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Des espaces pensés pour mieux vivre.')
-            ->assertSee('بيتك يبدأ من هنا');
+            ->assertSee('بيتك يبدأ من هنا')
+            ->assertSee('Chantiers en cours');
+    }
+
+    public function test_home_page_displays_published_construction_sites(): void
+    {
+        $site = ConstructionSite::factory()->create([
+            'title' => 'Chantier Résidence Atlas',
+            'status' => 'in_progress',
+            'is_published' => true,
+            'progress_percentage' => 45,
+        ]);
+        ConstructionSite::factory()->create([
+            'title' => 'Chantier non publié',
+            'status' => 'in_progress',
+            'is_published' => false,
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee($site->title)
+            ->assertSee('45%')
+            ->assertDontSee('Chantier non publié');
     }
 
     public function test_only_published_new_projects_are_listed(): void

@@ -4,7 +4,7 @@
     <section class="relative aspect-[4/3] max-h-[88vh] min-h-[520px] w-full overflow-hidden bg-[#0a1622] sm:min-h-[600px]">
         <img
             src="{{ asset('images/vertcity-residence-principale.png') }}?v={{ filemtime(public_path('images/vertcity-residence-principale.png')) }}"
-            alt="Résidence immobilière Vertcity"
+            alt="Résidence immobilière HASSOUNI-GROUPE"
             width="1024"
             height="768"
             class="absolute inset-0 h-full w-full object-cover object-[48%_40%]"
@@ -17,7 +17,7 @@
                 <p class="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-[#b8dc79] glow-eyebrow">Promotion immobilière</p>
                 <p lang="ar" dir="rtl" class="text-arabic glow-arabic mb-4 w-fit text-3xl font-semibold md:text-4xl">بيتك يبدأ من هنا</p>
                 <h1 class="heading-hero text-4xl leading-[1.08] md:text-6xl lg:text-7xl">Des espaces pensés pour mieux vivre.</h1>
-                <p class="mt-6 max-w-lg text-base leading-8 text-white/90 glow-soft md:text-lg">Vertcity imagine et réalise des résidences durables, modernes et harmonieuses pour accompagner vos projets de vie.</p>
+                <p class="mt-6 max-w-lg text-base leading-8 text-white/90 glow-soft md:text-lg">HASSOUNI-GROUPE imagine et réalise des résidences durables, modernes et harmonieuses pour accompagner vos projets de vie.</p>
                 <div class="mt-9 flex flex-wrap gap-3">
                     <a href="{{ route('public.projects.new') }}" class="btn-glow-primary rounded-full bg-[#b8dc79] px-6 py-3.5 text-sm font-semibold text-[#153827] transition hover:bg-white">Découvrir nos projets</a>
                     <a href="{{ route('public.projects.construction') }}" class="btn-glow-outline rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#153827]">Voir les chantiers</a>
@@ -27,27 +27,50 @@
     </section>
 
     <section class="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-        <div class="grid items-end gap-8 md:grid-cols-2">
+        <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#79a84c]">Notre savoir-faire</p>
-                <h2 class="heading-section mt-4 text-4xl leading-tight md:text-5xl">L’immobilier pensé pour votre avenir.</h2>
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#79a84c]">Chantiers en cours</p>
+                <h2 class="heading-section mt-4 text-4xl leading-tight md:text-5xl">Suivez l’avancement de nos réalisations.</h2>
             </div>
-            <p class="max-w-xl leading-8 text-slate-500 md:justify-self-end">De la conception à la livraison, Vertcity place la qualité architecturale, le confort et la transparence au cœur de chaque réalisation.</p>
+            <a href="{{ route('public.projects.construction') }}" class="text-sm font-semibold text-[#315f41] md:shrink-0">Voir tous les chantiers →</a>
         </div>
 
-        <div class="mt-14 grid gap-5 md:grid-cols-3">
-            @foreach ([
-                ['number' => '01', 'title' => 'Résidences & appartements', 'text' => 'Des espaces lumineux, fonctionnels et conçus pour le quotidien.'],
-                ['number' => '02', 'title' => 'Maisons contemporaines', 'text' => 'Une architecture soignée qui conjugue intimité, confort et élégance.'],
-                ['number' => '03', 'title' => 'Chantiers maîtrisés', 'text' => 'Un suivi rigoureux et transparent à chaque étape de la construction.'],
-            ] as $service)
-                <article class="card-luminous halo-light overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7">
-                    <span class="text-xs font-bold text-[#79a84c]">{{ $service['number'] }}</span>
-                    <h3 class="font-display mt-10 text-xl font-semibold">{{ $service['title'] }}</h3>
-                    <p class="mt-3 text-sm leading-7 text-slate-500">{{ $service['text'] }}</p>
-                </article>
-            @endforeach
-        </div>
+        @if ($constructionSites->isNotEmpty())
+            <div class="mt-14 grid gap-6 md:grid-cols-3">
+                @foreach ($constructionSites as $site)
+                    @include('public.construction-sites._card', ['site' => $site])
+                @endforeach
+            </div>
+        @else
+            <div class="mt-14 grid gap-6 md:grid-cols-3">
+                @foreach ([
+                    ['title' => 'Gros œuvre en cours', 'text' => 'Structure et fondations en progression sur nos nouveaux programmes.', 'progress' => 35],
+                    ['title' => 'Second œuvre', 'text' => 'Finitions, menuiseries et aménagements intérieurs en cours.', 'progress' => 62],
+                    ['title' => 'Livraison prochaine', 'text' => 'Dernières étapes avant remise des clés aux futurs résidents.', 'progress' => 88],
+                ] as $feature)
+                    <article class="card-luminous group overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200/60">
+                        <div class="relative aspect-[4/3] overflow-hidden bg-[#dfe8d9]">
+                            <img src="{{ asset('images/vertcity-residence-principale.png') }}" alt="{{ $feature['title'] }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+                            <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#274a35] backdrop-blur">En cours</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-semibold text-[#18251e]">{{ $feature['title'] }}</h3>
+                            <div class="mt-5">
+                                <div class="mb-2 flex items-center justify-between text-xs font-semibold">
+                                    <span class="text-slate-400">Avancement des travaux</span>
+                                    <span class="text-[#315f41]">{{ $feature['progress'] }}%</span>
+                                </div>
+                                <div class="h-2 overflow-hidden rounded-full bg-slate-100 shadow-[inset_0_1px_2px_rgba(16,40,29,0.12)]">
+                                    <div class="h-full rounded-full bg-[#79a84c] shadow-[0_0_10px_1px_rgba(121,168,76,0.7)]" style="width: {{ $feature['progress'] }}%"></div>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm leading-6 text-slate-500">{{ $feature['text'] }}</p>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        @endif
     </section>
 
     <section class="bg-[#edf1e9] py-24">

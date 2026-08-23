@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="@yield('meta-description', 'Vertcity, promoteur immobilier de confiance. Découvrez nos résidences, appartements, maisons et chantiers.')">
-    <title>@yield('title', 'Vertcity — Promotion immobilière')</title>
-    <link rel="icon" href="{{ asset('images/vertcity-logo.png') }}" type="image/png">
+    <meta name="description" content="@yield('meta-description', 'HASSOUNI-GROUPE, promoteur immobilier de confiance. Découvrez nos résidences, appartements, maisons et chantiers.')">
+    <title>@yield('title', 'HASSOUNI-GROUPE — Promotion immobilière')</title>
+    <link rel="icon" href="{{ asset('images/hassouni-logo.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=dm-sans:400,500,600,700|outfit:400,500,600,700|noto-kufi-arabic:400,600,700" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -20,17 +20,17 @@
             ];
         @endphp
 
-        <div class="mx-auto grid h-24 max-w-7xl grid-cols-[1fr_auto] items-center px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-10">
-            @include('layouts.partials.brand', ['tone' => 'light', 'size' => 'md', 'class' => 'justify-self-start'])
+        <div class="mx-auto flex h-24 max-w-7xl items-center gap-4 px-6 lg:gap-6 lg:px-10">
+            @include('layouts.partials.brand', ['tone' => 'light', 'size' => 'md', 'class' => 'shrink-0'])
 
-            <nav class="nav-center hidden items-center justify-center gap-2 lg:flex">
+            <nav class="nav-center hidden min-w-0 flex-1 items-center justify-center gap-2 px-4 lg:flex xl:px-8">
                 @foreach ($navLinks as $link)
                     <a href="{{ route($link['route']) }}"
-                        class="nav-link {{ request()->routeIs(...(array) $link['active']) ? 'is-active' : '' }}">{{ $link['label'] }}</a>
+                        class="nav-link whitespace-nowrap {{ request()->routeIs(...(array) $link['active']) ? 'is-active' : '' }}">{{ $link['label'] }}</a>
                 @endforeach
             </nav>
 
-            <div class="hidden items-center justify-self-end gap-5 lg:flex">
+            <div class="hidden shrink-0 items-center gap-5 lg:flex">
                 @auth
                     <div class="flex items-center gap-2.5 text-sm">
                         <span class="avatar-glow grid h-10 w-10 place-items-center rounded-full bg-white text-xs font-bold text-[#153827]">{{ auth()->user()->initials }}</span>
@@ -48,7 +48,7 @@
                 @endauth
             </div>
 
-            <details class="relative justify-self-end lg:hidden">
+            <details class="relative shrink-0 lg:hidden">
                 <summary class="btn-glow-outline cursor-pointer list-none rounded-full border border-white/35 px-4 py-2.5 text-sm font-medium">Menu</summary>
                 <nav class="absolute right-0 mt-3 flex w-72 flex-col gap-1.5 rounded-2xl border border-white/10 bg-[#10281d]/95 p-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md">
                     @foreach ($navLinks as $link)
@@ -95,7 +95,7 @@
                 <p class="mt-3 text-sm text-white/45">Nous construisons aujourd’hui l’avenir de demain.</p>
             </div>
         </div>
-        <div class="border-t border-white/10 px-6 py-5 text-center text-xs text-white/35">© {{ date('Y') }} Vertcity. Tous droits réservés.</div>
+        <div class="border-t border-white/10 px-6 py-5 text-center text-xs text-white/35">© {{ date('Y') }} HASSOUNI-GROUPE. Tous droits réservés.</div>
     </footer>
 
     @guest
