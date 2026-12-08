@@ -132,18 +132,18 @@
         .brand-frame .nm span { display: block; font-size: .72rem; font-weight: 600; color: #94a3b8; letter-spacing: .06em; text-transform: uppercase; margin-top: .15rem; }
         .brand-note { margin-top: 1.4rem; color: var(--muted); font-size: .85rem; text-align: center; }
 
-        /* ───── Galeries 4 cadres séparés ───── */
-        .grid-sites { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
-        .site { position: relative; border-radius: 18px; min-height: 270px; aspect-ratio: 4 / 3; display: flex; align-items: flex-end; color: #fff; isolation: isolate; overflow: hidden; background: linear-gradient(145deg, var(--g1, #0c3d2e), var(--g2, #06281e)); border: 1px solid rgba(15, 23, 42, .08); box-shadow: 0 14px 34px -22px rgba(15, 23, 42, .55); }
+        /* ───── Galeries 4 cadres bien séparés ───── */
+        .grid-sites { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 1.5rem; }
+        .site { position: relative; border-radius: 18px; min-height: 270px; aspect-ratio: 4 / 3; display: flex; align-items: flex-end; color: #fff; isolation: isolate; overflow: hidden; background: linear-gradient(145deg, var(--g1, #0c3d2e), var(--g2, #06281e)); border: 2px solid #fff; box-shadow: 0 12px 28px -14px rgba(15, 23, 42, .45); outline: 1px solid rgba(15, 23, 42, .06); }
         .site > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
         .site .cap { position: relative; z-index: 2; width: 100%; padding: 3rem 1.3rem 1.2rem; background: linear-gradient(0deg, rgba(15,23,42,.88), rgba(15,23,42,0)); }
         .site .cap b { display: block; font-size: 1.05rem; }
         .site .cap span { font-size: .85rem; color: #cbd5e1; }
-        .site:hover { box-shadow: 0 20px 40px -20px rgba(15, 23, 42, .65); transform: translateY(-3px); }
+        .site:hover { box-shadow: 0 18px 36px -16px rgba(15, 23, 42, .55); transform: translateY(-3px); }
         .site:hover > img { transform: scale(1.05); }
         .site.is-empty .cap span { color: #e2e8f0; }
-        @media (max-width: 980px) { .grid-sites { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; } }
-        @media (max-width: 560px) { .grid-sites { grid-template-columns: 1fr; gap: 1.15rem; } .site { min-height: 220px; } }
+        @media (max-width: 980px) { .grid-sites { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; row-gap: 1.25rem; } }
+        @media (max-width: 560px) { .grid-sites { grid-template-columns: 1fr; column-gap: 1rem; row-gap: 1rem; } .site { min-height: 220px; } }
 
         /* ───── Arguments ───── */
         .grid-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
@@ -307,7 +307,6 @@
             'alt' => false,
             'tag' => 'Chantiers',
             'title' => 'Chantiers en images',
-            'intro' => 'Quatre vues de chantiers publiées via l’habillage — visibles par tous les visiteurs.',
             'fallback' => 'Chantier GR-HASSOUNI',
             'photos' => collect($siteChantiers ?? [])->take(4)->values(),
             'placeholders' => [
@@ -322,7 +321,6 @@
             'alt' => true,
             'tag' => 'Appartements',
             'title' => 'Appartements à découvrir',
-            'intro' => 'Quatre cadres dédiés aux appartements publiés dans l’habillage.',
             'fallback' => 'Appartement GR-HASSOUNI',
             'photos' => collect($siteAppartements ?? [])->take(4)->values(),
             'placeholders' => [
@@ -337,7 +335,6 @@
             'alt' => false,
             'tag' => 'Lots',
             'title' => 'Lots disponibles',
-            'intro' => 'Quatre cadres pour les lots publiés via l’habillage du site.',
             'fallback' => 'Lot GR-HASSOUNI',
             'photos' => collect($siteLots ?? [])->take(4)->values(),
             'placeholders' => [
@@ -352,7 +349,6 @@
             'alt' => true,
             'tag' => 'Terrains',
             'title' => 'Terrains à découvrir',
-            'intro' => 'Quatre cadres pour les terrains publiés via l’habillage du site.',
             'fallback' => 'Terrain GR-HASSOUNI',
             'photos' => collect($siteTerrains ?? [])->take(4)->values(),
             'placeholders' => [
@@ -371,7 +367,6 @@
         <div class="head">
             <span class="tag">{{ $section['tag'] }}</span>
             <h2>{{ $section['title'] }}</h2>
-            <p>{{ $section['intro'] }}</p>
         </div>
         <div class="grid-sites">
             @for ($i = 0; $i < 4; $i++)
