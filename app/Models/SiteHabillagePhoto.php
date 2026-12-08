@@ -60,13 +60,14 @@ class SiteHabillagePhoto extends Model
         return '/media/'.$path.'?v='.$version;
     }
 
-    public static function activeByKind(string $kind): Collection
+    public static function activeByKind(string $kind, int $limit = 4): Collection
     {
         return static::query()
             ->where('kind', $kind)
             ->where('is_active', true)
             ->orderBy('position')
             ->orderBy('id')
+            ->limit($limit)
             ->get();
     }
 

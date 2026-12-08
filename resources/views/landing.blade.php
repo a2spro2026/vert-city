@@ -132,14 +132,18 @@
         .brand-frame .nm span { display: block; font-size: .72rem; font-weight: 600; color: #94a3b8; letter-spacing: .06em; text-transform: uppercase; margin-top: .15rem; }
         .brand-note { margin-top: 1.4rem; color: var(--muted); font-size: .85rem; text-align: center; }
 
-        /* ───── Chantiers ───── */
-        .grid-sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
-        .site { position: relative; border-radius: 18px; min-height: 270px; display: flex; align-items: flex-end; color: #fff; isolation: isolate; }
+        /* ───── Galeries 4 cadres séparés ───── */
+        .grid-sites { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
+        .site { position: relative; border-radius: 18px; min-height: 270px; aspect-ratio: 4 / 3; display: flex; align-items: flex-end; color: #fff; isolation: isolate; overflow: hidden; background: linear-gradient(145deg, var(--g1, #0c3d2e), var(--g2, #06281e)); border: 1px solid rgba(15, 23, 42, .08); box-shadow: 0 14px 34px -22px rgba(15, 23, 42, .55); }
         .site > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
         .site .cap { position: relative; z-index: 2; width: 100%; padding: 3rem 1.3rem 1.2rem; background: linear-gradient(0deg, rgba(15,23,42,.88), rgba(15,23,42,0)); }
         .site .cap b { display: block; font-size: 1.05rem; }
         .site .cap span { font-size: .85rem; color: #cbd5e1; }
+        .site:hover { box-shadow: 0 20px 40px -20px rgba(15, 23, 42, .65); transform: translateY(-3px); }
         .site:hover > img { transform: scale(1.05); }
+        .site.is-empty .cap span { color: #e2e8f0; }
+        @media (max-width: 980px) { .grid-sites { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; } }
+        @media (max-width: 560px) { .grid-sites { grid-template-columns: 1fr; gap: 1.15rem; } .site { min-height: 220px; } }
 
         /* ───── Arguments ───── */
         .grid-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
@@ -291,123 +295,106 @@
 </section>
 
 @php
-    $fallbackSites = [
-        ['img' => 'chantier-1', 'g' => ['#1e3a8a', '#0f172a'], 'title' => 'Immeubles résidentiels', 'text' => 'Fer, ciment et briques livrés par rotations'],
-        ['img' => 'chantier-2', 'g' => ['#9a3412', '#431407'], 'title' => 'Villas & constructions individuelles', 'text' => 'Du gros œuvre aux finitions'],
-        ['img' => 'chantier-3', 'g' => ['#334155', '#0f172a'], 'title' => 'Lotissements & promotions', 'text' => 'Programmes suivis de A à Z'],
-        ['img' => 'chantier-4', 'g' => ['#065f46', '#022c22'], 'title' => 'Voirie & aménagements', 'text' => 'Espaces extérieurs soignés'],
-    ];
     $gradientCycle = [
         ['#1e3a8a', '#0f172a'],
         ['#9a3412', '#431407'],
         ['#334155', '#0f172a'],
         ['#065f46', '#022c22'],
     ];
+    $gallerySections = [
+        [
+            'id' => 'chantiers',
+            'alt' => false,
+            'tag' => 'Chantiers',
+            'title' => 'Chantiers en images',
+            'intro' => 'Quatre vues de chantiers publiées via l’habillage — visibles par tous les visiteurs.',
+            'fallback' => 'Chantier GR-HASSOUNI',
+            'photos' => collect($siteChantiers ?? [])->take(4)->values(),
+            'placeholders' => [
+                ['title' => 'Immeubles résidentiels', 'text' => 'Structure et élévation en cours'],
+                ['title' => 'Villas & maisons', 'text' => 'Du gros œuvre aux finitions'],
+                ['title' => 'Lotissements', 'text' => 'Programmes suivis de A à Z'],
+                ['title' => 'Aménagements', 'text' => 'Espaces extérieurs soignés'],
+            ],
+        ],
+        [
+            'id' => 'appartements',
+            'alt' => true,
+            'tag' => 'Appartements',
+            'title' => 'Appartements à découvrir',
+            'intro' => 'Quatre cadres dédiés aux appartements publiés dans l’habillage.',
+            'fallback' => 'Appartement GR-HASSOUNI',
+            'photos' => collect($siteAppartements ?? [])->take(4)->values(),
+            'placeholders' => [
+                ['title' => 'Séjour lumineux', 'text' => 'Espaces de vie ouverts'],
+                ['title' => 'Cuisine équipée', 'text' => 'Confort et fonctionnalité'],
+                ['title' => 'Chambre parentale', 'text' => 'Intérieurs soignés'],
+                ['title' => 'Vue & terrasse', 'text' => 'Ouverture sur l’extérieur'],
+            ],
+        ],
+        [
+            'id' => 'lots',
+            'alt' => false,
+            'tag' => 'Lots',
+            'title' => 'Lots disponibles',
+            'intro' => 'Quatre cadres pour les lots publiés via l’habillage du site.',
+            'fallback' => 'Lot GR-HASSOUNI',
+            'photos' => collect($siteLots ?? [])->take(4)->values(),
+            'placeholders' => [
+                ['title' => 'Lot résidentiel', 'text' => 'Prêt à bâtir'],
+                ['title' => 'Lot viabilisé', 'text' => 'Accès et réseaux'],
+                ['title' => 'Lot promotion', 'text' => 'Emplacement stratégique'],
+                ['title' => 'Lot familial', 'text' => 'Surface adaptée'],
+            ],
+        ],
+        [
+            'id' => 'terrains',
+            'alt' => true,
+            'tag' => 'Terrains',
+            'title' => 'Terrains à découvrir',
+            'intro' => 'Quatre cadres pour les terrains publiés via l’habillage du site.',
+            'fallback' => 'Terrain GR-HASSOUNI',
+            'photos' => collect($siteTerrains ?? [])->take(4)->values(),
+            'placeholders' => [
+                ['title' => 'Terrain constructible', 'text' => 'Potentiel de projet'],
+                ['title' => 'Terrain urbain', 'text' => 'Proximité des services'],
+                ['title' => 'Terrain panoramique', 'text' => 'Ouverture et vue'],
+                ['title' => 'Terrain d’investissement', 'text' => 'Opportunité durable'],
+            ],
+        ],
+    ];
 @endphp
 
-{{-- Galeries Habillage : visibles en premier pour les visiteurs --}}
-<section id="chantiers">
+@foreach ($gallerySections as $section)
+<section id="{{ $section['id'] }}" @class(['alt' => $section['alt']])>
     <div class="wrap">
         <div class="head">
-            <span class="tag">Chantiers</span>
-            <h2>Chantiers en images</h2>
-            <p>Photos publiées depuis l’habillage du site — visibles par tous les visiteurs.</p>
+            <span class="tag">{{ $section['tag'] }}</span>
+            <h2>{{ $section['title'] }}</h2>
+            <p>{{ $section['intro'] }}</p>
         </div>
         <div class="grid-sites">
-            @if(($siteChantiers ?? collect())->isNotEmpty())
-                @foreach ($siteChantiers as $index => $photo)
-                    @php $g = $gradientCycle[$index % count($gradientCycle)]; @endphp
+            @for ($i = 0; $i < 4; $i++)
+                @php
+                    $photo = $section['photos']->get($i);
+                    $placeholder = $section['placeholders'][$i];
+                    $g = $gradientCycle[$i % count($gradientCycle)];
+                @endphp
+                @if ($photo)
                     <article class="site ph" style="--g1: {{ $g[0] }}; --g2: {{ $g[1] }}">
-                        <img src="{{ $photo->imageUrl() }}" alt="{{ $photo->title }}" width="800" height="600" loading="eager" decoding="async">
-                        <div class="cap"><b>{{ $photo->title }}</b><span>{{ $photo->subtitle ?: 'Chantier GR-HASSOUNI' }}</span></div>
+                        <img src="{{ $photo->imageUrl() }}" alt="{{ $photo->title }}" width="800" height="600" loading="{{ $i < 2 ? 'eager' : 'lazy' }}" decoding="async">
+                        <div class="cap"><b>{{ $photo->title }}</b><span>{{ $photo->subtitle ?: $section['fallback'] }}</span></div>
                     </article>
-                @endforeach
-            @else
-                @foreach ($fallbackSites as $s)
-                    <article class="site ph" style="--g1: {{ $s['g'][0] }}; --g2: {{ $s['g'][1] }}">
-                        <img src="/images/landing/{{ $s['img'] }}.jpg" alt="{{ $s['title'] }}" loading="lazy" onerror="this.style.display='none'">
-                        <div class="cap"><b>{{ $s['title'] }}</b><span>{{ $s['text'] }}</span></div>
+                @else
+                    <article class="site ph is-empty" style="--g1: {{ $g[0] }}; --g2: {{ $g[1] }}">
+                        <div class="cap"><b>{{ $placeholder['title'] }}</b><span>{{ $placeholder['text'] }}</span></div>
                     </article>
-                @endforeach
-            @endif
+                @endif
+            @endfor
         </div>
     </div>
 </section>
-
-<section id="appartements" class="alt">
-    <div class="wrap">
-        <div class="head">
-            <span class="tag">Appartements</span>
-            <h2>Appartements à découvrir</h2>
-            <p>Les photos actives d’appartements s’affichent ici pour vos visiteurs.</p>
-        </div>
-        <div class="grid-sites">
-            @if(($siteAppartements ?? collect())->isNotEmpty())
-                @foreach ($siteAppartements as $index => $photo)
-                    @php $g = $gradientCycle[$index % count($gradientCycle)]; @endphp
-                    <article class="site ph" style="--g1: {{ $g[0] }}; --g2: {{ $g[1] }}">
-                        <img src="{{ $photo->imageUrl() }}" alt="{{ $photo->title }}" width="800" height="600" loading="eager" decoding="async">
-                        <div class="cap"><b>{{ $photo->title }}</b><span>{{ $photo->subtitle ?: 'Appartement GR-HASSOUNI' }}</span></div>
-                    </article>
-                @endforeach
-            @else
-                <article class="site ph" style="--g1: #0c3d2e; --g2: #06281e">
-                    <div class="cap"><b>Bientôt disponibles</b><span>Ajoutez des photos dans Habillage site</span></div>
-                </article>
-            @endif
-        </div>
-    </div>
-</section>
-
-<section id="lots">
-    <div class="wrap">
-        <div class="head">
-            <span class="tag">Lots</span>
-            <h2>Lots disponibles</h2>
-            <p>Photos de lots publiées via l’habillage, visibles sur le site public.</p>
-        </div>
-        <div class="grid-sites">
-            @if(($siteLots ?? collect())->isNotEmpty())
-                @foreach ($siteLots as $index => $photo)
-                    @php $g = $gradientCycle[$index % count($gradientCycle)]; @endphp
-                    <article class="site ph" style="--g1: {{ $g[0] }}; --g2: {{ $g[1] }}">
-                        <img src="{{ $photo->imageUrl() }}" alt="{{ $photo->title }}" width="800" height="600" loading="eager" decoding="async">
-                        <div class="cap"><b>{{ $photo->title }}</b><span>{{ $photo->subtitle ?: 'Lot GR-HASSOUNI' }}</span></div>
-                    </article>
-                @endforeach
-            @else
-                <article class="site ph" style="--g1: #1e3a8a; --g2: #0f172a">
-                    <div class="cap"><b>Bientôt disponibles</b><span>Ajoutez des photos dans Habillage site</span></div>
-                </article>
-            @endif
-        </div>
-    </div>
-</section>
-
-<section id="terrains" class="alt">
-    <div class="wrap">
-        <div class="head">
-            <span class="tag">Terrains</span>
-            <h2>Terrains à découvrir</h2>
-            <p>Photos de terrains publiées via l’habillage, visibles sur le site public.</p>
-        </div>
-        <div class="grid-sites">
-            @if(($siteTerrains ?? collect())->isNotEmpty())
-                @foreach ($siteTerrains as $index => $photo)
-                    @php $g = $gradientCycle[$index % count($gradientCycle)]; @endphp
-                    <article class="site ph" style="--g1: {{ $g[0] }}; --g2: {{ $g[1] }}">
-                        <img src="{{ $photo->imageUrl() }}" alt="{{ $photo->title }}" width="800" height="600" loading="eager" decoding="async">
-                        <div class="cap"><b>{{ $photo->title }}</b><span>{{ $photo->subtitle ?: 'Terrain GR-HASSOUNI' }}</span></div>
-                    </article>
-                @endforeach
-            @else
-                <article class="site ph" style="--g1: #065f46; --g2: #022c22">
-                    <div class="cap"><b>Bientôt disponibles</b><span>Ajoutez des photos dans Habillage site</span></div>
-                </article>
-            @endif
-        </div>
-    </div>
-</section>
+@endforeach
 
 <section id="pourquoi">
     <div class="wrap">
