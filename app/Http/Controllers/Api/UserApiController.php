@@ -135,6 +135,11 @@ class UserApiController extends Controller
 
     private function formatUser(User $user): array
     {
+        // Colonne legacy `users.role` (string) masque la relation Role.
+        $roleModel = $user->relationLoaded('role')
+            ? $user->getRelation('role')
+            : $user->role()->first();
+
         return [
             'id' => $user->id,
             'name' => $user->name,
@@ -146,7 +151,7 @@ class UserApiController extends Controller
             'email' => $user->email,
             'password_mask' => '••••••••',
             'is_active' => (bool) $user->is_active,
-            'role' => $user->role?->only(['id', 'name', 'slug']),
+            'role' => $roleModel?->only(['id', 'name', 'slug']),
         ];
     }
 }

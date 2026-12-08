@@ -68,7 +68,10 @@ class UserAuthorizationApiController extends Controller
     private function formatUserAuthorizations(User $user): array
     {
         $direct = $user->permissions->pluck('slug')->values()->all();
-        $role = $user->role?->permissions()->pluck('slug')->all() ?? [];
+        $roleModel = $user->relationLoaded('role')
+            ? $user->getRelation('role')
+            : $user->role()->first();
+        $role = $roleModel?->permissions()->pluck('slug')->all() ?? [];
 
         return [
             'id' => $user->id,
