@@ -13,7 +13,7 @@ export function LoginBranding({ compact = false }) {
                 <LoginBrandLogo large={!compact} />
                 <div className={compact ? '' : 'pt-1'}>
                     <h1 className={`font-black tracking-wide leading-none text-white ${compact ? 'text-2xl' : 'text-4xl xl:text-5xl'}`}>
-                        VERT <span className="text-brand-orange">CITY</span>
+                        GR-<span className="text-brand-orange">HASSOUNI</span>
                     </h1>
                     <p className="text-[10px] sm:text-xs text-emerald-100/80 uppercase tracking-[0.2em] mt-1.5 font-medium">
                         Société de bâtiment

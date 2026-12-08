@@ -133,7 +133,7 @@ function BrandBlock({ className = '', compact = false }) {
                 </span>
                 <div>
                     <h1 className={`vc-wordmark font-extrabold leading-none normal-case tracking-tight ${compact ? 'text-2xl' : 'text-4xl xl:text-5xl'}`}>
-                        Vert <span className="vc-wordmark-gold">City</span>
+                        GR-<span className="vc-wordmark-gold">HASSOUNI</span>
                     </h1>
                     <p className="text-[11px] sm:text-xs text-[#f3dd9a] uppercase tracking-[0.22em] mt-1.5 font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,.8)]">
                         Société de bâtiment
@@ -174,7 +174,7 @@ export default function Login() {
     const [showLogin, setShowLogin] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [locked, setLocked] = useState({ login: true, password: true });
-    const [panelVisible, setPanelVisible] = useState(false);
+    const [panelVisible, setPanelVisible] = useState(true);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [loginFocused, setLoginFocused] = useState(false);
@@ -199,7 +199,7 @@ export default function Login() {
         resetFields();
         const onPageShow = () => {
             resetFields();
-            setPanelVisible(false);
+            setPanelVisible(true);
             setError('');
         };
         window.addEventListener('pageshow', onPageShow);
@@ -287,9 +287,9 @@ export default function Login() {
                 {panelVisible ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
             </button>
 
-            <main className="relative z-10 flex-1 w-full max-w-[1500px] mx-auto flex flex-col lg:flex-row items-center justify-start lg:justify-between gap-6 sm:gap-8 px-4 sm:px-8 lg:px-14 xl:px-20 pt-10 sm:pt-14 lg:pt-8 pb-6">
+            <main className="relative z-10 flex-1 w-full max-w-[1500px] mx-auto flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 sm:gap-10 px-4 sm:px-8 lg:px-14 xl:px-20 pt-10 sm:pt-14 lg:pt-8 pb-6 min-h-0">
                 <BrandBlock compact className="lg:hidden w-full" />
-                <BrandBlock className="hidden lg:block lg:flex-1" />
+                <BrandBlock className="hidden lg:block lg:flex-1 lg:max-w-xl" />
 
                 <div
                     aria-hidden={!panelVisible}
