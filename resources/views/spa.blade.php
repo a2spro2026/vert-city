@@ -12,7 +12,20 @@
     <title>GR-HASSOUNI — Société de bâtiment</title>
     @vite(['resources/css/app.css', 'resources/js/main.jsx'])
 </head>
-<body class="antialiased">
-    <div id="root"></div>
+<body class="antialiased bg-slate-50">
+    <div id="root" class="min-h-full bg-slate-50"></div>
+    <script>
+        (function () {
+            try {
+                var dark = localStorage.getItem('batixpert_theme') === 'dark';
+                if (dark) {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.style.backgroundColor = '#020617';
+                    document.body.style.backgroundColor = '#020617';
+                    document.getElementById('root').style.backgroundColor = '#020617';
+                }
+            } catch (e) {}
+        })();
+    </script>
 </body>
 </html>

@@ -252,19 +252,19 @@ export default function Login() {
 
     return (
         <div className="relative min-h-[100dvh] flex flex-col overflow-x-hidden bg-slate-950">
-            {/* Arrière-plan verrouillé (fixe) : ne défile pas avec le contenu */}
+            {/* Absolute (pas fixed) : reste stable au zoom Ctrl +/- */}
             <div
-                className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
+                className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
                 style={{ backgroundImage: "url('/images/landing/hero.jpg')" }}
             />
             <div
-                className="fixed inset-0 z-[1] pointer-events-none"
+                className="absolute inset-0 z-[1] pointer-events-none"
                 style={{
                     background: 'linear-gradient(90deg, rgba(4,28,18,.92) 0%, rgba(5,32,20,.84) 32%, rgba(6,36,24,.55) 52%, rgba(6,36,24,.18) 74%, rgba(6,36,24,.05) 100%)',
                 }}
             />
 
-            <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
                 {[...Array(6)].map((_, i) => (
                     <motion.div
                         key={i}

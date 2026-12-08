@@ -41,6 +41,32 @@ export default function Layout() {
         return () => document.removeEventListener('keydown', onKey);
     }, [sidebarOpen]);
 
+    // Zoom navigateur (Ctrl + / Ctrl -) : la largeur CSS change et peut basculer
+    // sous le breakpoint lg → overlay noir mobile. On ferme le tiroir dans ce cas.
+    useEffect(() => {
+        const MQ = '(min-width: 1024px)';
+        const mql = window.matchMedia(MQ);
+        let wasDesktop = mql.matches;
+
+        const onViewportChange = () => {
+            const isDesktop = mql.matches;
+            if (wasDesktop && !isDesktop) {
+                setSidebarOpen(false);
+            }
+            wasDesktop = isDesktop;
+        };
+
+        mql.addEventListener?.('change', onViewportChange);
+        window.addEventListener('resize', onViewportChange);
+        window.visualViewport?.addEventListener('resize', onViewportChange);
+
+        return () => {
+            mql.removeEventListener?.('change', onViewportChange);
+            window.removeEventListener('resize', onViewportChange);
+            window.visualViewport?.removeEventListener('resize', onViewportChange);
+        };
+    }, []);
+
     useEffect(() => {
         const html = document.documentElement;
         const body = document.body;
@@ -54,6 +80,7 @@ export default function Layout() {
             bodyOverscroll: body.style.overscrollBehavior,
             rootHeight: root?.style.height || '',
             rootOverflow: root?.style.overflow || '',
+            rootMinHeight: root?.style.minHeight || '',
         };
 
         html.style.overflow = 'hidden';
@@ -64,6 +91,7 @@ export default function Layout() {
         body.style.overscrollBehavior = 'none';
         if (root) {
             root.style.height = '100%';
+            root.style.minHeight = '100%';
             root.style.overflow = 'hidden';
         }
 
@@ -76,16 +104,19 @@ export default function Layout() {
             body.style.overscrollBehavior = prev.bodyOverscroll;
             if (root) {
                 root.style.height = prev.rootHeight;
+                root.style.minHeight = prev.rootMinHeight;
                 root.style.overflow = prev.rootOverflow;
             }
         };
     }, []);
 
     return (
-        <div className="h-[100dvh] overflow-hidden overscroll-none bg-slate-50 dark:bg-slate-950 flex">
+        <div className="h-[100dvh] max-h-[100dvh] overflow-hidden overscroll-none bg-slate-50 dark:bg-slate-950 flex">
+            {/* Sidebar desktop : indépendante de l’overlay mobile */}
+            {sidebarOpen && <Sidebar />}
+            {/* Tiroir mobile uniquement sous lg — évite le fond noir au zoom Ctrl+/- */}
             {sidebarOpen && (
                 <>
-                    <Sidebar />
                     <div className="fixed inset-0 bg-black/50 z-[55] lg:hidden" onClick={() => setSidebarOpen(false)} />
                     <Sidebar mobile onClose={() => setSidebarOpen(false)} />
                 </>
