@@ -9,7 +9,7 @@ import { SidebarBrand } from '../Logo';
 import { getPageTitle } from '../../lib/pageMeta';
 import { prefetchRoute } from '../../routes/lazyPages';
 
-const DEFAULT_OPEN_SECTIONS = new Set(['fournisseurs', 'clients']);
+const DEFAULT_OPEN_SECTIONS = new Set(['stock', 'fournisseurs', 'facturation']);
 
 /** Teintes alignées sur les cartes KPI du dashboard (bleu / vert / violet / orange…). */
 const sectionColors = {
