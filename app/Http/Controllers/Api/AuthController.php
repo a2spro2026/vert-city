@@ -18,6 +18,7 @@ class AuthController extends Controller
         'Commercial' => 'Commercial',
         'Facturation' => 'Facturation',
         'Partenaire' => 'Partenaire',
+        'Developpeur' => 'Développeur',
     ];
 
     public function login(Request $request)
@@ -26,10 +27,12 @@ class AuthController extends Controller
             'login' => 'required_without:email|string',
             'email' => 'required_without:login|string',
             'password' => 'required|string',
-            'statut' => 'required|in:'.implode(',', array_keys(self::STATUTS)),
+            'statut' => 'nullable|in:'.implode(',', array_keys(self::STATUTS)),
         ]);
 
-        if ($request->statut === 'Partenaire') {
+        $requestedStatut = trim((string) $request->input('statut', ''));
+
+        if ($requestedStatut === 'Partenaire') {
             return $this->loginPartner($request);
         }
 
@@ -45,7 +48,7 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([
-                'login' => ['Statut, login ou mot de passe incorrect.'],
+                'login' => ['Login ou mot de passe incorrect.'],
             ]);
         }
 
@@ -55,7 +58,9 @@ class AuthController extends Controller
             ]);
         }
 
-        if (($user->statut ?? '') !== $request->statut) {
+        // Développeur / connexion sans statut : login + mot de passe suffisent.
+        // Sinon le statut choisi doit correspondre au compte.
+        if ($requestedStatut !== '' && ($user->statut ?? '') !== $requestedStatut) {
             throw ValidationException::withMessages([
                 'statut' => ['Le statut ne correspond pas à ce compte.'],
             ]);
@@ -151,6 +156,11 @@ class AuthController extends Controller
 
     private function formatUser(User $user, ?string $statut = null, ?string $statutLabel = null): array
     {
+        // La colonne legacy `users.role` masque la relation : lire via getRelation().
+        $roleModel = $user->relationLoaded('role')
+            ? $user->getRelation('role')
+            : $user->role()->first();
+
         return [
             'id' => $user->id,
             'name' => $user->name,
@@ -159,7 +169,7 @@ class AuthController extends Controller
             'phone' => $user->phone,
             'statut' => $statut ?? $user->statut,
             'statut_label' => $statutLabel ?? (self::STATUTS[$user->statut] ?? $user->statut),
-            'role' => $user->role?->only(['id', 'name', 'slug']),
+            'role' => $roleModel?->only(['id', 'name', 'slug']),
             // Source de vérité = autorisations utilisateur (permission_user), pas le rôle.
             'permissions' => $user->permissions->pluck('slug')->unique()->values()->all(),
             'is_admin' => $user->isAdmin(),
@@ -167,7 +177,7 @@ class AuthController extends Controller
             'avatar' => $user->isAdmin() ? '/images/admin-profile.jpg' : null,
             'title' => $statutLabel
                 ?? (self::STATUTS[$user->statut] ?? null)
-                ?? ($user->isAdmin() ? 'Directeur Général' : ($user->role?->name ?? '')),
+                ?? ($user->isAdmin() ? 'Directeur Général' : ($roleModel?->name ?? '')),
         ];
     }
 }

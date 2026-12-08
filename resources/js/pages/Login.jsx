@@ -215,10 +215,6 @@ export default function Login() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
-        if (!statut) {
-            setError('Veuillez sélectionner un statut');
-            return;
-        }
         if (!loginValue || !password) {
             setError('Veuillez saisir le login et le mot de passe');
             return;
@@ -344,13 +340,12 @@ export default function Login() {
                                                 onChange={(e) => setStatut(e.target.value)}
                                                 onFocus={() => setStatutFocused(true)}
                                                 onBlur={() => setStatutFocused(false)}
-                                                required
                                                 autoComplete="off"
                                                 className={`block w-full appearance-none pl-11 pr-10 py-3 text-sm bg-transparent outline-none cursor-pointer ${
                                                     statut ? 'text-white font-medium' : 'text-slate-400'
                                                 }`}
                                             >
-                                                <option value="" disabled className="bg-slate-900 text-slate-400">Sélectionner un statut</option>
+                                                <option value="" className="bg-slate-900 text-slate-400">— Optionnel —</option>
                                                 {STATUT_OPTIONS.map((opt) => (
                                                     <option key={opt.value} value={opt.value} className="bg-slate-900 text-white">{opt.label}</option>
                                                 ))}

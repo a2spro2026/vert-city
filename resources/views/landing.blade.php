@@ -515,8 +515,8 @@
         <div class="alert" id="loginError"></div>
         <div class="field">
             <label for="pro-statut">Statut</label>
-            <select id="pro-statut" name="statut" required>
-                <option value="">Sélectionner un statut</option>
+            <select id="pro-statut" name="statut">
+                <option value="">— Optionnel —</option>
                 <option value="Gerant">Gérant</option>
                 <option value="Assistant">Assistant(e)</option>
                 <option value="Commercial">Commercial</option>
@@ -662,7 +662,7 @@
         loginError.textContent = '';
         loginLayer.classList.add('open');
         document.body.style.overflow = 'hidden';
-        setTimeout(function () { document.getElementById('pro-statut').focus(); }, 60);
+        setTimeout(function () { document.getElementById('pro-login').focus(); }, 60);
     }
     function closeLogin() {
         loginLayer.classList.remove('open');
@@ -689,24 +689,27 @@
         var statut = document.getElementById('pro-statut').value;
         var loginValue = document.getElementById('pro-login').value.trim();
         var password = document.getElementById('pro-pass').value;
-        if (!statut || !loginValue || !password) {
-            loginError.textContent = 'Veuillez remplir le statut, le login et le mot de passe.';
+        if (!loginValue || !password) {
+            loginError.textContent = 'Veuillez remplir le login et le mot de passe.';
             loginError.classList.add('error');
             return;
         }
         loginSubmit.disabled = true;
         loginSubmit.textContent = 'Connexion...';
+        var payload = { login: loginValue, password: password };
+        if (statut) payload.statut = statut;
         fetch('/api/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ login: loginValue, password: password, statut: statut })
+            body: JSON.stringify(payload)
         }).then(function (res) {
             return res.json().catch(function () { return {}; }).then(function (json) { return { res: res, json: json }; });
         }).then(function (r) {
             if (r.res.ok && r.json.token) {
                 sessionStorage.setItem('batixpert_token', r.json.token);
                 sessionStorage.setItem('batixpert_user', JSON.stringify(r.json.user || {}));
-                sessionStorage.setItem('batixpert_statut', statut);
+                if (statut) sessionStorage.setItem('batixpert_statut', statut);
+                else sessionStorage.removeItem('batixpert_statut');
                 window.location.href = (r.json.user && r.json.user.is_client_portal) ? '/app/portal' : '/app';
                 return;
             }

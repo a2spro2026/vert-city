@@ -10,6 +10,7 @@ const STATUT_LABELS = {
     Commercial: 'Commercial',
     Facturation: 'Facturation',
     Partenaire: 'Partenaire',
+    Developpeur: 'Développeur',
 };
 
 function mergeUserWithStatut(userData) {
@@ -54,10 +55,13 @@ export function AuthProvider({ children }) {
     }, []);
 
     const login = async (loginValue, password, statut) => {
-        const { data } = await api.post('/login', { login: loginValue, password, statut });
+        const payload = { login: loginValue, password };
+        if (statut) payload.statut = statut;
+        const { data } = await api.post('/login', payload);
         authStorage.set('batixpert_token', data.token);
         authStorage.set('batixpert_user', JSON.stringify(data.user));
         if (statut) authStorage.set('batixpert_statut', statut);
+        else sessionStorage.removeItem('batixpert_statut');
         setUser(data.user);
         return data.user;
     };

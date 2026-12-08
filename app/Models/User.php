@@ -62,6 +62,10 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role?->slug === 'administrateur';
+        $roleModel = $this->relationLoaded('role')
+            ? $this->getRelation('role')
+            : $this->role()->first();
+
+        return ($roleModel?->slug ?? null) === 'administrateur';
     }
 }
