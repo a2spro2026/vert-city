@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Prospect;
 use Illuminate\Http\Request;
 
-/** Formulaire « Contactez-nous » du site vitrine (public, sans connexion). */
+/** Formulaire « Prendre contact » du site vitrine (public, sans connexion). */
 class PublicProspectController extends Controller
 {
     public function store(Request $request)
@@ -18,8 +18,7 @@ class PublicProspectController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|min:3|max:150',
-            'type' => 'required|in:'.implode(',', array_keys(Prospect::TYPES)),
-            'role' => 'required|in:'.implode(',', array_keys(Prospect::ROLES)),
+            'type' => 'required|in:fournisseur,visiteur',
             'city' => 'required|string|max:100',
             'phone' => ['required', 'string', 'max:50', 'regex:/^[0-9+().\s-]{6,}$/'],
             'email' => 'nullable|email|max:150',
@@ -27,10 +26,8 @@ class PublicProspectController extends Controller
         ], [
             'name.required' => 'Veuillez saisir votre nom complet.',
             'name.min' => 'Veuillez saisir votre nom complet.',
-            'type.required' => 'Veuillez choisir votre profil.',
-            'type.in' => 'Veuillez choisir votre profil.',
-            'role.required' => 'Veuillez indiquer votre statut.',
-            'role.in' => 'Veuillez indiquer votre statut.',
+            'type.required' => 'Veuillez indiquer votre statut.',
+            'type.in' => 'Veuillez indiquer votre statut.',
             'city.required' => 'Veuillez indiquer votre ville.',
             'phone.required' => 'Veuillez saisir un numéro de téléphone.',
             'phone.regex' => 'Numéro de téléphone invalide.',
@@ -40,7 +37,7 @@ class PublicProspectController extends Controller
         Prospect::create([
             'name' => trim($validated['name']),
             'type' => $validated['type'],
-            'role' => $validated['role'],
+            'role' => $validated['type'],
             'city' => trim($validated['city']),
             'phone' => trim($validated['phone']),
             'email' => isset($validated['email']) ? trim($validated['email']) : null,
@@ -49,6 +46,6 @@ class PublicProspectController extends Controller
             'source' => 'site',
         ]);
 
-        return response()->json(['message' => 'Merci, votre demande a bien été envoyée. Nous vous recontactons très vite.'], 201);
+        return response()->json(['message' => 'Merci, votre demande a bien été envoyée. L’équipe GR-HASSOUNI vous recontacte très vite.'], 201);
     }
 }

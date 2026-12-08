@@ -74,6 +74,6 @@
 
     <section class="bg-[#153827] px-6 py-20 text-center text-white">
         <p lang="ar" dir="rtl" class="text-arabic glow-arabic text-3xl font-semibold">نبني اليوم لنعيش أفضل غدًا</p>
-        <p class="mx-auto mt-4 max-w-xl text-white/65 glow-soft">Nous suivons chaque étape avec exigence pour construire durablement.</p>
+        <p class="mx-auto mt-4 max-w-xl text-white/65 glow-soft">Chaque étape est suivie avec exigence pour construire durablement.</p>
     </section>
 @endsection

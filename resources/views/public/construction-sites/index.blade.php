@@ -27,7 +27,7 @@
                 <div>
                     <div class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-[#edf3e8] text-xl text-[#67913f]">▦</div>
                     <h2 class="font-display text-xl font-semibold">Aucun chantier publié actuellement</h2>
-                    <p class="mt-3 max-w-md text-sm leading-6 text-slate-500">Les prochaines actualités de nos chantiers seront bientôt disponibles.</p>
+                    <p class="mt-3 max-w-md text-sm leading-6 text-slate-500">Les prochaines actualités des chantiers seront bientôt disponibles.</p>
                     <a href="{{ route('home') }}" class="btn-glow-dark mt-6 inline-flex rounded-full bg-[#153827] px-5 py-3 text-sm font-semibold text-white">Retour à l’accueil</a>
                 </div>
             </div>

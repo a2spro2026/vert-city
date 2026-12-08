@@ -19,7 +19,7 @@
                 <h1 class="heading-hero text-4xl leading-[1.08] md:text-6xl lg:text-7xl">Des espaces pensés pour mieux vivre.</h1>
                 <p class="mt-6 max-w-lg text-base leading-8 text-white/90 glow-soft md:text-lg">HASSOUNI-GROUPE imagine et réalise des résidences durables, modernes et harmonieuses pour accompagner vos projets de vie.</p>
                 <div class="mt-9 flex flex-wrap gap-3">
-                    <a href="{{ route('public.projects.new') }}" class="btn-glow-primary rounded-full bg-[#b8dc79] px-6 py-3.5 text-sm font-semibold text-[#153827] transition hover:bg-white">Découvrir nos projets</a>
+                    <a href="{{ route('public.projects.new') }}" class="btn-glow-primary rounded-full bg-[#b8dc79] px-6 py-3.5 text-sm font-semibold text-[#153827] transition hover:bg-white">Découvrir les projets</a>
                     <a href="{{ route('public.projects.construction') }}" class="btn-glow-outline rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#153827]">Voir les chantiers</a>
                 </div>
             </div>
@@ -30,7 +30,7 @@
         <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#79a84c]">Chantiers en cours</p>
-                <h2 class="heading-section mt-4 text-4xl leading-tight md:text-5xl">Suivez l’avancement de nos réalisations.</h2>
+                <h2 class="heading-section mt-4 text-4xl leading-tight md:text-5xl">Suivez l’avancement des réalisations.</h2>
             </div>
             <a href="{{ route('public.projects.construction') }}" class="text-sm font-semibold text-[#315f41] md:shrink-0">Voir tous les chantiers →</a>
         </div>
@@ -44,7 +44,7 @@
         @else
             <div class="mt-14 grid gap-6 md:grid-cols-3">
                 @foreach ([
-                    ['title' => 'Gros œuvre en cours', 'text' => 'Structure et fondations en progression sur nos nouveaux programmes.', 'progress' => 35],
+                    ['title' => 'Gros œuvre en cours', 'text' => 'Structure et fondations en progression sur les nouveaux programmes.', 'progress' => 35],
                     ['title' => 'Second œuvre', 'text' => 'Finitions, menuiseries et aménagements intérieurs en cours.', 'progress' => 62],
                     ['title' => 'Livraison prochaine', 'text' => 'Dernières étapes avant remise des clés aux futurs résidents.', 'progress' => 88],
                 ] as $feature)
@@ -77,7 +77,7 @@
         <div class="mx-auto max-w-7xl px-6 lg:px-10">
             <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#67913f]">Nos réalisations</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#67913f]">Réalisations</p>
                     <h2 class="heading-section mt-4 text-4xl">Projets à découvrir</h2>
                 </div>
                 <a href="{{ route('public.projects.new') }}" class="text-sm font-semibold text-[#315f41]">Voir tous les projets →</a>

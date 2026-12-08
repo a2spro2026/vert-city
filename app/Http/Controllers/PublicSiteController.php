@@ -29,7 +29,7 @@ class PublicSiteController extends Controller
     public function newProjects(): View
     {
         $title = 'Projets neufs';
-        $subtitle = 'Découvrez nos nouveaux programmes immobiliers conçus pour votre avenir.';
+        $subtitle = 'Découvrez les nouveaux programmes immobiliers GR-HASSOUNI conçus pour votre avenir.';
         $projects = $this->publishedProjects()
             ->where('status', 'new')
             ->latest()
@@ -41,7 +41,7 @@ class PublicSiteController extends Controller
     public function constructionSites(): View
     {
         $title = 'Chantiers en cours';
-        $subtitle = 'Suivez l’évolution de nos réalisations immobilières en toute transparence.';
+        $subtitle = 'Suivez l’évolution des réalisations immobilières GR-HASSOUNI en toute transparence.';
         $constructionSites = ConstructionSite::query()
             ->with(['project', 'photos'])
             ->where('is_published', true)

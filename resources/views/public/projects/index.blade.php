@@ -28,7 +28,7 @@
                 <div>
                     <div class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-[#edf3e8] text-xl text-[#67913f]">◇</div>
                     <h2 class="font-display text-xl font-semibold">Les prochaines réalisations arrivent</h2>
-                    <p class="mt-3 max-w-md text-sm leading-6 text-slate-500">Notre équipe prépare actuellement de nouveaux programmes. Revenez bientôt pour les découvrir.</p>
+                    <p class="mt-3 max-w-md text-sm leading-6 text-slate-500">De nouveaux programmes sont en préparation. Revenez bientôt pour les découvrir.</p>
                     <a href="{{ route('home') }}" class="btn-glow-dark mt-6 inline-flex rounded-full bg-[#153827] px-5 py-3 text-sm font-semibold text-white">Retour à l’accueil</a>
                 </div>
             </div>

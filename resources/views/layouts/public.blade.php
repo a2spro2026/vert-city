@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="@yield('meta-description', 'HASSOUNI-GROUPE, promoteur immobilier de confiance. Découvrez nos résidences, appartements, maisons et chantiers.')">
+    <meta name="description" content="@yield('meta-description', 'GR-HASSOUNI, promoteur immobilier de confiance. Découvrez résidences, appartements, maisons et chantiers.')">
     <title>@yield('title', 'HASSOUNI-GROUPE — Promotion immobilière')</title>
     <link rel="icon" href="{{ asset('images/hassouni-logo.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -92,7 +92,7 @@
             </div>
             <div class="md:text-right">
                 <p lang="ar" dir="rtl" class="text-arabic glow-arabic text-2xl font-semibold">نبني اليوم مستقبل الغد</p>
-                <p class="mt-3 text-sm text-white/45">Nous construisons aujourd’hui l’avenir de demain.</p>
+                <p class="mt-3 text-sm text-white/45">GR-HASSOUNI construit aujourd’hui l’avenir de demain.</p>
             </div>
         </div>
         <div class="border-t border-white/10 px-6 py-5 text-center text-xs text-white/35">© {{ date('Y') }} HASSOUNI-GROUPE. Tous droits réservés.</div>

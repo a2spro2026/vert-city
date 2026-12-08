@@ -46,7 +46,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login']);
 
-// Site vitrine : formulaire « Contactez-nous » (public, limité anti-spam).
+// Site vitrine : formulaire « Prendre contact » (public, limité anti-spam).
 Route::post('/public/prospects', [PublicProspectController::class, 'store'])->middleware('throttle:8,10');
 
 Route::middleware('auth:sanctum')->group(function () {

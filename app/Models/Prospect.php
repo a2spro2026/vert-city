@@ -8,26 +8,33 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Prospect extends Model
 {
     public const TYPES = [
-        'rev' => 'Revendeur',
-        'entr' => 'Entrepreneur',
-        'promo' => 'Promoteur',
-        'clt_div' => 'Client divers',
+        'fournisseur' => 'Fournisseur',
+        'visiteur' => 'Visiteur',
+        // Anciennes valeurs (affichage historique)
+        'rev' => 'Acquéreur particulier',
+        'entr' => 'Investisseur',
+        'promo' => 'Promoteur / partenaire',
+        'clt_div' => 'Autre projet',
     ];
 
     public const TYPE_SHORT = [
-        'rev' => 'Rev',
-        'entr' => 'Entr',
-        'promo' => 'Promo',
-        'clt_div' => 'Clt div',
+        'fournisseur' => 'Fournisseur',
+        'visiteur' => 'Visiteur',
+        'rev' => 'Particulier',
+        'entr' => 'Investisseur',
+        'promo' => 'Promoteur',
+        'clt_div' => 'Autre',
     ];
 
-    /** Statut / fonction de la personne qui contacte. */
+    /** Ancien champ « fonction » (optionnel, conservé pour l’historique). */
     public const ROLES = [
+        'fournisseur' => 'Fournisseur',
+        'visiteur' => 'Visiteur',
         'gerant' => 'Gérant',
         'direction' => 'Direction',
         'assistant' => 'Assistant(e)',
         'comptable' => 'Comptable',
-        'achats' => 'Responsable achats',
+        'achats' => 'Responsable commercial',
         'chantier' => 'Chef de chantier',
         'particulier' => 'Particulier',
         'autre' => 'Autre',

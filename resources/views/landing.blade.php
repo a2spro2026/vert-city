@@ -38,43 +38,29 @@
         .btn-outline:hover { background: var(--navy); color: #fff; }
         .btn-sm { padding: .55rem 1.1rem; font-size: .85rem; }
 
-        /* ───── Header (transparent sur le hero, devient blanc au défilement) ───── */
-        header.top { position: fixed; inset: 0 0 auto 0; z-index: 60; transition: background .3s, box-shadow .3s, border-color .3s; border-bottom: 1px solid transparent; color: #fff; }
-        header.top.scrolled { background: rgba(255,255,255,.96); backdrop-filter: blur(14px); box-shadow: 0 10px 30px -18px rgba(15,23,42,.35); border-bottom-color: var(--line); color: var(--ink); }
-        .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 108px; gap: 1.5rem; transition: height .3s; }
-        header.top.scrolled .wrap { height: 86px; }
-        .brand { display: flex; align-items: center; gap: .95rem; font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; color: #fff; transition: color .3s, font-size .3s; }
-        header.top .brand { font-size: clamp(1.7rem, 2.4vw, 2.35rem); letter-spacing: -.03em; }
-        header.top.scrolled .brand { color: var(--navy); font-size: 1.7rem; }
-        .brand .mark { width: 72px; height: 72px; border-radius: 20px; display: block; overflow: hidden; background: none; box-shadow: 0 0 0 1px rgba(255,247,209,.35), 0 0 28px rgba(232,195,106,.8); animation: markglow 2.8s ease-in-out infinite; transition: width .3s, height .3s; }
+        /* ───── Header fixe (même style en haut et en bas) ───── */
+        header.top { position: fixed; inset: 0 0 auto 0; z-index: 60; background: rgba(255,255,255,.96); backdrop-filter: blur(14px); box-shadow: 0 10px 30px -18px rgba(15,23,42,.35); border-bottom: 1px solid var(--line); color: var(--ink); }
+        .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 86px; gap: 1.5rem; }
+        .brand { display: flex; align-items: center; gap: .95rem; font-weight: 800; letter-spacing: -.02em; color: var(--navy); font-size: 1.7rem; }
+        .brand .mark { width: 58px; height: 58px; border-radius: 16px; display: block; overflow: hidden; background: none; box-shadow: 0 0 0 1px rgba(255,247,209,.35), 0 0 28px rgba(232,195,106,.8); animation: markglow 2.8s ease-in-out infinite; }
         .brand .mark img { width: 100%; height: 100%; display: block; }
-        header.top:not(.scrolled) .brand { text-shadow: 0 0 18px rgba(232,195,106,.35); }
-        header.top.scrolled .brand .mark { width: 58px; height: 58px; font-size: 1.15rem; border-radius: 16px; }
         @keyframes markglow { 0%, 100% { box-shadow: 0 0 0 1px rgba(255,247,209,.35), 0 0 16px rgba(232,195,106,.55); } 50% { box-shadow: 0 0 0 1px rgba(255,247,209,.6), 0 0 28px rgba(232,195,106,.95); } }
         .brand b { color: var(--orange); font-weight: 800; }
-        nav.menu { display: flex; align-items: center; gap: .08rem; font-weight: 600; font-size: .82rem; padding: .25rem; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); transition: background .3s, border-color .3s; }
-        header.top.scrolled nav.menu { background: #f1f5f9; border-color: var(--line); }
-        nav.menu a { position: relative; display: inline-flex; align-items: center; gap: .35rem; padding: .48rem .72rem; border-radius: 999px; color: rgba(255,255,255,.9); transition: color .25s, background .25s, box-shadow .25s, transform .2s; white-space: nowrap; }
+        nav.menu { display: flex; align-items: center; gap: .08rem; font-weight: 600; font-size: .82rem; padding: .25rem; border-radius: 999px; background: #f1f5f9; border: 1px solid var(--line); }
+        nav.menu a { position: relative; display: inline-flex; align-items: center; gap: .35rem; padding: .48rem .72rem; border-radius: 999px; color: var(--muted); transition: color .25s, background .25s, box-shadow .25s, transform .2s; white-space: nowrap; }
         nav.menu a svg { width: 15px; height: 15px; opacity: .85; flex: none; }
-        nav.menu a:hover { background: rgba(255,255,255,.2); color: #fff; transform: translateY(-1px); }
-        nav.menu a.active { background: #fff; color: var(--navy); box-shadow: 0 6px 16px -8px rgba(15,23,42,.55); }
-        nav.menu a.active svg { color: var(--orange); opacity: 1; }
-        header.top.scrolled nav.menu a { color: var(--muted); }
-        header.top.scrolled nav.menu a:hover { background: #e2e8f0; color: var(--navy); }
-        header.top.scrolled nav.menu a.active { background: var(--navy); color: #fff; box-shadow: 0 8px 18px -8px rgba(30,58,138,.7); }
-        header.top.scrolled nav.menu a.active svg { color: #fdba74; }
+        nav.menu a:hover { background: #e2e8f0; color: var(--navy); transform: translateY(-1px); }
+        nav.menu a.active { background: var(--navy); color: #fff; box-shadow: 0 8px 18px -8px rgba(30,58,138,.7); }
+        nav.menu a.active svg { color: #fdba74; opacity: 1; }
         .top .actions { display: flex; align-items: center; gap: .7rem; }
         .top .btn svg { width: 16px; height: 16px; flex: none; }
-        .top .btn-pro { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.5); backdrop-filter: blur(6px); }
-        .top .btn-pro:hover { background: #fff; color: var(--navy); border-color: #fff; transform: translateY(-1px); }
-        header.top.scrolled .btn-pro { background: #fff; color: var(--navy); border-color: var(--navy); }
-        header.top.scrolled .btn-pro:hover { background: var(--navy); color: #fff; box-shadow: 0 10px 20px -10px rgba(30,58,138,.8); }
+        .top .btn-pro { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+        .top .btn-pro:hover { background: var(--navy); color: #fff; box-shadow: 0 10px 20px -10px rgba(30,58,138,.8); transform: translateY(-1px); }
         .top .btn-cta { position: relative; overflow: hidden; background: linear-gradient(135deg, #fb923c, var(--orange) 55%, var(--orange-dark)); color: #fff; box-shadow: 0 10px 22px -10px rgba(249,115,22,.9), inset 0 1px 0 rgba(255,255,255,.35); }
         .top .btn-cta::after { content: ''; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); transition: left .6s; }
         .top .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -12px rgba(249,115,22,1), inset 0 1px 0 rgba(255,255,255,.4); }
         .top .btn-cta:hover::after { left: 130%; }
-        .burger { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.12); cursor: pointer; place-items: center; color: inherit; }
-        header.top.scrolled .burger { border-color: var(--line); background: #fff; color: var(--navy); }
+        .burger { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: #fff; cursor: pointer; place-items: center; color: var(--navy); }
         .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; content: ''; transition: transform .25s, top .25s, opacity .25s; }
         .burger span::before { position: absolute; top: -6px; }
         .burger span::after { position: absolute; top: 6px; }
@@ -242,8 +228,8 @@
             .top .btn-pro { display: none; }
             .burger { display: grid; }
             header.top .brand { font-size: 1.45rem; }
-            header.top .brand .mark, header.top.scrolled .brand .mark { width: 48px; height: 48px; border-radius: 14px; }
-            .top .wrap, header.top.scrolled .wrap { height: 78px; }
+            header.top .brand .mark { width: 48px; height: 48px; border-radius: 14px; }
+            .top .wrap { height: 78px; }
             .hero h1 .hero-name { font-size: clamp(2.8rem, 12vw, 4rem); }
             .bgroup { grid-template-columns: 1fr; }
             .bgroup .cover { min-height: 150px; }
@@ -261,11 +247,11 @@
             <a href="#appartements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>Appartements</a>
             <a href="#lots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Lots</a>
             <a href="#terrains"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 20 5-8 4 4 5-10 6 14H2Z"/></svg>Terrains</a>
-            <a href="#pourquoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pourquoi nous</a>
+            <a href="#pourquoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Engagements</a>
         </nav>
         <div class="actions">
             <button type="button" class="btn btn-pro btn-sm" data-open-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</button>
-            <button class="btn btn-primary btn-cta btn-sm" data-open-contact><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Contactez-nous</button>
+            <button class="btn btn-primary btn-cta btn-sm" data-open-contact><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Prendre contact</button>
             <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
         </div>
     </div>
@@ -275,9 +261,9 @@
     <a href="#appartements">Appartements</a>
     <a href="#lots">Lots</a>
     <a href="#terrains">Terrains</a>
-    <a href="#pourquoi">Pourquoi nous</a>
+    <a href="#pourquoi">Engagements</a>
     <button type="button" class="pro-menu-link" data-open-login>Admin</button>
-    <button class="btn btn-primary" data-open-contact>Contactez-nous</button>
+    <button class="btn btn-primary" data-open-contact>Prendre contact</button>
 </div>
 
 <section class="hero" style="padding:0">
@@ -289,10 +275,10 @@
         <div class="hero-copy">
         <span class="eyebrow">Société de bâtiment · Maroc</span>
         <h1><span class="hero-name">GR-HASSOUNI</span><em>bâtir le rêve, avec exigence.</em></h1>
-        <p class="lead">GR-HASSOUNI conçoit et réalise des lieux de vie où l’esthétique rencontre la solidité. Chaque projet est mené avec rigueur, transparence et respect des engagements — pour offrir à nos clients un cadre digne de confiance, et un résultat qui inspire.</p>
+        <p class="lead">GR-HASSOUNI conçoit et réalise des lieux de vie où l’esthétique rencontre la solidité. Chaque projet est mené avec rigueur, transparence et respect des engagements — pour offrir aux acquéreurs un cadre digne de confiance, et un résultat qui inspire.</p>
         <div class="cta">
-            <button class="btn btn-primary" data-open-contact>Contactez-nous</button>
-            <a href="#chantiers" class="btn btn-ghost">Voir nos réalisations</a>
+            <button class="btn btn-primary" data-open-contact>Prendre contact</button>
+            <a href="#chantiers" class="btn btn-ghost">Voir les réalisations</a>
         </div>
         <div class="badges">
             <span>Crédibilité</span>
@@ -308,8 +294,8 @@
     $fallbackSites = [
         ['img' => 'chantier-1', 'g' => ['#1e3a8a', '#0f172a'], 'title' => 'Immeubles résidentiels', 'text' => 'Fer, ciment et briques livrés par rotations'],
         ['img' => 'chantier-2', 'g' => ['#9a3412', '#431407'], 'title' => 'Villas & constructions individuelles', 'text' => 'Du gros œuvre aux finitions'],
-        ['img' => 'chantier-3', 'g' => ['#334155', '#0f172a'], 'title' => 'Lotissements & promotions', 'text' => 'Approvisionnement régulier et suivi des quantités'],
-        ['img' => 'chantier-4', 'g' => ['#065f46', '#022c22'], 'title' => 'Voirie & aménagements', 'text' => 'Agrégats et concassés en volume'],
+        ['img' => 'chantier-3', 'g' => ['#334155', '#0f172a'], 'title' => 'Lotissements & promotions', 'text' => 'Programmes suivis de A à Z'],
+        ['img' => 'chantier-4', 'g' => ['#065f46', '#022c22'], 'title' => 'Voirie & aménagements', 'text' => 'Espaces extérieurs soignés'],
     ];
     $gradientCycle = [
         ['#1e3a8a', '#0f172a'],
@@ -324,7 +310,7 @@
     <div class="wrap">
         <div class="head">
             <span class="tag">Chantiers</span>
-            <h2>Nos chantiers en images</h2>
+            <h2>Chantiers en images</h2>
             <p>Photos publiées depuis l’habillage du site — visibles par tous les visiteurs.</p>
         </div>
         <div class="grid-sites">
@@ -426,17 +412,17 @@
 <section id="pourquoi">
     <div class="wrap">
         <div class="head center">
-            <span class="tag">Pourquoi GR-HASSOUNI</span>
-            <h2>Ce que nos clients apprécient chez nous</h2>
+            <span class="tag">Engagements</span>
+            <h2>Ce qui distingue GR-HASSOUNI</h2>
         </div>
         <div class="grid-why">
             @foreach ([
-                ['🚚', 'Livraison fiable', "Vos matériaux arrivent à l'heure, directement sur le chantier, pour ne jamais retarder vos équipes."],
-                ['💰', 'Prix professionnels', "Des tarifs adaptés à chaque profil : revendeur, entrepreneur, promoteur ou particulier."],
-                ['✅', 'Qualité garantie', "Des produits de marques reconnues, conformes aux normes, sélectionnés auprès de fournisseurs sérieux."],
-                ['🤝', 'Relation de confiance', "Un interlocuteur dédié, un suivi clair de vos commandes, de vos livraisons et de vos règlements."],
-                ['📦', 'Disponibilité', "Un stock suivi en continu pour répondre rapidement à vos besoins, même en grande quantité."],
-                ['🏗️', 'Accompagnement chantier', "Conseils sur les quantités et les références pour vous aider à bien dimensionner vos commandes."],
+                ['🏗️', 'Savoir-faire chantier', "Du gros œuvre aux finitions, chaque étape est suivie avec exigence pour garantir une réalisation solide et durable."],
+                ['🏡', 'Lieux de vie pensés', "Appartements, lots et terrains conçus pour le confort quotidien, avec une attention portée à l’esthétique et à la qualité."],
+                ['✅', 'Qualité durable', "Matériaux sélectionnés, normes respectées et finitions soignées pour un patrimoine qui traverse le temps."],
+                ['🤝', 'Transparence', "Un suivi clair des projets et des chantiers, pour avancer en confiance à chaque étape de votre acquisition."],
+                ['📍', 'Ancrage local', "Une présence proche du terrain et une connaissance fine du marché immobilier pour vous accompagner utilement."],
+                ['🔑', 'Accompagnement personnalisé', "Une équipe à l’écoute pour présenter les programmes, répondre aux questions et faciliter votre projet."],
             ] as [$i, $t, $d])
                 <div class="why">
                     <div class="n">{{ $i }}</div>
@@ -451,8 +437,8 @@
 <section class="band">
     <div class="wrap">
         <h2>Un projet ? Parlons de vos besoins.</h2>
-        <p>Laissez-nous vos coordonnées : notre équipe vous recontacte rapidement avec une offre adaptée.</p>
-        <button class="btn btn-primary" data-open-contact>Contactez-nous</button>
+        <p>Laissez vos coordonnées : l’équipe GR-HASSOUNI vous recontacte rapidement avec une proposition adaptée.</p>
+        <button class="btn btn-primary" data-open-contact>Prendre contact</button>
     </div>
 </section>
 
@@ -460,7 +446,7 @@
     <div class="wrap">
         <a href="/" class="brand"><span class="mark"><img src="/icons/logo.svg" alt=""></span><span>GR-<b>HASSOUNI</b></span></a>
         <span>© {{ date('Y') }} GR-HASSOUNI — Société de bâtiment</span>
-        <span><button type="button" class="linkish" data-open-login>Admin</button> · <a href="#" data-open-contact>Contactez-nous</a></span>
+        <span><button type="button" class="linkish" data-open-login>Admin</button> · <a href="#" data-open-contact>Prendre contact</a></span>
     </div>
 </footer>
 
@@ -469,8 +455,8 @@
     <div class="dialog" id="contactDialog">
         <button class="close" type="button" aria-label="Fermer" data-close-contact>✕</button>
         <div class="head-form">
-            <h3 id="contactTitle">Contactez-nous</h3>
-            <p class="sub">Remplissez ce formulaire, nous vous recontactons très vite.</p>
+            <h3 id="contactTitle">Prendre contact</h3>
+            <p class="sub">Remplissez ce formulaire : l’équipe GR-HASSOUNI vous répond très vite.</p>
         </div>
 
         <form id="contactForm" novalidate>
@@ -482,30 +468,12 @@
                 <div class="msg"></div>
             </div>
 
-            <div class="field" data-field="role">
-                <label for="f-role">Votre statut <i>*</i></label>
-                <select id="f-role" name="role">
-                    <option value="">— Choisir —</option>
-                    <option value="gerant">Gérant</option>
-                    <option value="direction">Direction</option>
-                    <option value="assistant">Assistant(e)</option>
-                    <option value="comptable">Comptable</option>
-                    <option value="achats">Responsable achats</option>
-                    <option value="chantier">Chef de chantier</option>
-                    <option value="particulier">Particulier</option>
-                    <option value="autre">Autre</option>
-                </select>
-                <div class="msg"></div>
-            </div>
-
             <div class="field" data-field="type">
-                <label for="f-type">Type de client <i>*</i></label>
+                <label for="f-type">Statut <i>*</i></label>
                 <select id="f-type" name="type">
                     <option value="">— Choisir —</option>
-                    <option value="rev">Revendeur</option>
-                    <option value="entr">Entrepreneur</option>
-                    <option value="promo">Promoteur</option>
-                    <option value="clt_div">Client divers (particulier, construction personnelle…)</option>
+                    <option value="fournisseur">Fournisseur</option>
+                    <option value="visiteur">Visiteur</option>
                 </select>
                 <div class="msg"></div>
             </div>
@@ -531,7 +499,7 @@
 
             <div class="field" data-field="message">
                 <label for="f-message">Message <small style="text-transform:none;font-weight:500;color:#94a3b8">(facultatif)</small></label>
-                <textarea id="f-message" name="message" maxlength="1500" placeholder="Produits recherchés, quantités, type de chantier…"></textarea>
+                <textarea id="f-message" name="message" maxlength="1500" placeholder="Appartement, lot, terrain, chantier… précisez votre projet"></textarea>
                 <div class="msg"></div>
             </div>
 
@@ -544,7 +512,7 @@
         <div class="success" id="formSuccess">
             <div class="ok">✓</div>
             <h3>Demande envoyée</h3>
-            <p id="successMsg">Merci, votre demande a bien été envoyée. Nous vous recontactons très vite.</p>
+            <p id="successMsg">Merci, votre demande a bien été envoyée. L’équipe GR-HASSOUNI vous recontacte très vite.</p>
             <button type="button" class="btn btn-outline" data-close-contact>Fermer</button>
         </div>
     </div>
@@ -583,21 +551,16 @@
 
 <script>
 (function () {
-    var bar = document.getElementById('topbar');
     var burger = document.getElementById('burger');
     var mmenu = document.getElementById('mobileMenu');
-    function onScroll() { bar.classList.toggle('scrolled', window.scrollY > 40 || mmenu.classList.contains('open')); }
     function toggleMenu(force) {
         var open = typeof force === 'boolean' ? force : !mmenu.classList.contains('open');
         mmenu.classList.toggle('open', open);
         burger.classList.toggle('open', open);
         burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        onScroll();
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
     burger.addEventListener('click', function () { toggleMenu(); });
     mmenu.querySelectorAll('a, button').forEach(function (el) { el.addEventListener('click', function () { toggleMenu(false); }); });
-    onScroll();
 
     // Lien actif selon la section visible
     var links = document.querySelectorAll('#mainMenu a');
@@ -650,8 +613,7 @@
     function validate(data) {
         var ok = true;
         if (data.name.trim().length < 3) { setError('name', 'Veuillez saisir votre nom complet.'); ok = false; }
-        if (!data.role) { setError('role', 'Veuillez indiquer votre statut.'); ok = false; }
-        if (!data.type) { setError('type', 'Veuillez choisir votre profil.'); ok = false; }
+        if (!data.type) { setError('type', 'Veuillez indiquer votre statut.'); ok = false; }
         if (!data.city.trim()) { setError('city', 'Veuillez indiquer votre ville.'); ok = false; }
         if (!/^[0-9+().\-\s]{6,30}$/.test(data.phone.trim())) { setError('phone', 'Numéro de téléphone invalide.'); ok = false; }
         if (data.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) { setError('email', 'Adresse e-mail invalide.'); ok = false; }
@@ -663,7 +625,7 @@
         clearErrors();
         var fd = new FormData(form);
         var data = {
-            name: fd.get('name') || '', role: fd.get('role') || '', type: fd.get('type') || '', city: fd.get('city') || '',
+            name: fd.get('name') || '', type: fd.get('type') || '', city: fd.get('city') || '',
             phone: fd.get('phone') || '', email: fd.get('email') || '', message: fd.get('message') || '',
             website: fd.get('website') || ''
         };

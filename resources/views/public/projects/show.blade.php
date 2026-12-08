@@ -46,13 +46,13 @@
                     </div>
                 @endif
             </dl>
-            <p class="mt-7 text-xs leading-5 text-slate-500">Pour les disponibilités et davantage d’informations, contactez directement notre équipe commerciale.</p>
+            <p class="mt-7 text-xs leading-5 text-slate-500">Pour les disponibilités et davantage d’informations, contactez directement l’équipe commerciale GR-HASSOUNI.</p>
         </aside>
     </section>
 
     <section class="bg-[#153827] px-6 py-20 text-center text-white">
         <p lang="ar" dir="rtl" class="text-arabic glow-arabic text-3xl font-semibold">خطوتك الأولى نحو بيتك الجديد</p>
         <h2 class="heading-invert mt-4 text-2xl">Votre projet commence ici.</h2>
-        <p class="mx-auto mt-4 max-w-xl text-white/55">Notre équipe est à votre écoute pour vous présenter cette réalisation.</p>
+        <p class="mx-auto mt-4 max-w-xl text-white/55">L’équipe GR-HASSOUNI est à votre écoute pour vous présenter cette réalisation.</p>
     </section>
 @endsection

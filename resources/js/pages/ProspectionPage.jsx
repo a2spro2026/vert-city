@@ -9,10 +9,8 @@ import PaginationBar from '../components/PaginationBar';
 const PER_PAGE = 50;
 
 const TYPE_OPTIONS = [
-    { value: 'rev', label: 'Revendeur', short: 'Rev' },
-    { value: 'entr', label: 'Entrepreneur', short: 'Entr' },
-    { value: 'promo', label: 'Promoteur', short: 'Promo' },
-    { value: 'clt_div', label: 'Client divers', short: 'Clt div' },
+    { value: 'fournisseur', label: 'Fournisseur', short: 'Fournisseur' },
+    { value: 'visiteur', label: 'Visiteur', short: 'Visiteur' },
 ];
 
 const STATUT_OPTIONS = [
@@ -22,6 +20,8 @@ const STATUT_OPTIONS = [
 ];
 
 const TYPE_BADGE = {
+    fournisseur: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+    visiteur: 'bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300',
     rev: 'bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300',
     entr: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
     promo: 'bg-violet-50 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300',
