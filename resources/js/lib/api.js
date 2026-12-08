@@ -78,7 +78,8 @@ api.interceptors.response.use(
             invalidateApiCache();
             authStorage.clear();
             if (!window.location.pathname.includes('/login')) {
-                window.location.href = '/app/login';
+                // Landing publique — même fond que l’accueil client
+                window.location.href = '/';
             }
         }
         return Promise.reject(error);

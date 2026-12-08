@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Lock, User, Eye, EyeOff, ArrowRight, Shield, BadgeCheck, ChevronDown, FolderKanban, Truck, Receipt, Wallet } from 'lucide-react';
+import { Lock, User, Eye, EyeOff, ArrowRight, Shield, BadgeCheck, ChevronDown } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { LoginBrandLogo } from '../components/LoginBrand';
 const STATUT_OPTIONS = [
@@ -10,13 +10,6 @@ const STATUT_OPTIONS = [
     { value: 'Commercial', label: 'Commercial' },
     { value: 'Facturation', label: 'Facturation' },
     { value: 'Partenaire', label: 'Partenaire' },
-];
-
-const FEATURES = [
-    { icon: FolderKanban, label: 'Gestion projets' },
-    { icon: Truck, label: 'Gestion fournisseurs' },
-    { icon: Receipt, label: 'Facturation' },
-    { icon: Wallet, label: 'Trésorerie' },
 ];
 
 const TEXT_SECURITY_SUPPORTED = typeof CSS !== 'undefined' && CSS.supports?.('-webkit-text-security', 'disc');
@@ -124,45 +117,39 @@ function PasswordField({ value, onChange, showPassword, onToggle, locked, onUnlo
     );
 }
 
-function BrandBlock({ className = '', compact = false }) {
+/** Même cadre couple que le hero landing — un seul visuel site / login */
+function LandingHeroPhoto({ className = '' }) {
     return (
-        <div className={className}>
-            <div className={`flex items-center gap-3.5 ${compact ? 'justify-center' : ''}`}>
-                <span className="drop-shadow-[0_8px_18px_rgba(0,0,0,.7)]">
-                    <LoginBrandLogo large={!compact} />
-                </span>
-                <div>
-                    <h1 className={`vc-wordmark font-extrabold leading-none normal-case tracking-tight ${compact ? 'text-2xl' : 'text-4xl xl:text-5xl'}`}>
-                        GR-<span className="vc-wordmark-gold">HASSOUNI</span>
-                    </h1>
-                    <p className="text-[11px] sm:text-xs text-[#f3dd9a] uppercase tracking-[0.22em] mt-1.5 font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,.8)]">
-                        Société de bâtiment
-                    </p>
-                </div>
-            </div>
+        <figure
+            className={`relative m-0 w-full max-w-[400px] overflow-hidden rounded-[28px] aspect-[3/4] border-[3px] border-white/55 shadow-[0_40px_80px_-30px_rgba(0,0,0,.7),0_0_0_10px_rgba(255,255,255,.08)] -rotate-2 ${className}`}
+        >
+            <img
+                src="/images/landing/couple-appartement-hero.jpg"
+                alt="Un chez-soi d'exception"
+                className="absolute inset-0 w-full h-full object-cover"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 pt-12 pb-[1.1rem] px-[1.2rem] bg-gradient-to-t from-[rgba(4,28,18,.9)] to-transparent">
+                <b className="block text-[1.02rem] text-white font-bold">Un chez-soi d’exception</b>
+                <span className="text-[.82rem] text-[#fdba74] font-semibold">Conçu pour durer, pensé pour vous</span>
+            </figcaption>
+        </figure>
+    );
+}
 
-            {!compact && (
-                <>
-                    <div className="mt-8 h-px w-24 bg-gradient-to-r from-brand-orange to-transparent" />
-                    <p className="text-white text-lg xl:text-xl font-semibold leading-snug mt-6 max-w-md normal-case drop-shadow-[0_2px_10px_rgba(0,0,0,.9)]">
-                        GR-HASSOUNI est une société de bâtiment reconnue sur le marché marocain.
-                    </p>
-                    <p className="text-white text-sm xl:text-base leading-relaxed mt-3 max-w-md normal-case drop-shadow-[0_2px_10px_rgba(0,0,0,.9)]">
-                        De la conception à la livraison, chaque ouvrage est mené avec exigence, maîtrise technique et respect des délais. Promoteurs, entreprises et particuliers lui font confiance pour des constructions solides, soignées et durables : une signature qui s’est imposée par la qualité du travail et la constance des résultats.
-                    </p>
-                    <ul className="flex flex-wrap gap-2 mt-6">
-                        {FEATURES.map(({ icon: Icon, label }) => (
-                            <li
-                                key={label}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-black/45 border border-white/35 backdrop-blur-md shadow-[0_4px_14px_rgba(0,0,0,.35)]"
-                            >
-                                <Icon className="w-3.5 h-3.5 text-brand-orange" />
-                                {label}
-                            </li>
-                        ))}
-                    </ul>
-                </>
-            )}
+function BrandMarkCompact({ className = '' }) {
+    return (
+        <div className={`flex items-center gap-3.5 justify-center ${className}`}>
+            <span className="drop-shadow-[0_8px_18px_rgba(0,0,0,.7)]">
+                <LoginBrandLogo />
+            </span>
+            <div>
+                <h1 className="vc-wordmark font-extrabold leading-none normal-case tracking-tight text-2xl">
+                    GR-<span className="vc-wordmark-gold">HASSOUNI</span>
+                </h1>
+                <p className="text-[11px] text-[#f3dd9a] uppercase tracking-[0.22em] mt-1.5 font-semibold">
+                    Société de bâtiment
+                </p>
+            </div>
         </div>
     );
 }
@@ -288,9 +275,9 @@ export default function Login() {
                 {panelVisible ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
             </button>
 
-            <main className="relative z-10 flex-1 w-full max-w-[1500px] mx-auto flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 sm:gap-10 px-4 sm:px-8 lg:px-14 xl:px-20 pt-10 sm:pt-14 lg:pt-8 pb-6 min-h-0">
-                <BrandBlock compact className="lg:hidden w-full" />
-                <BrandBlock className="hidden lg:block lg:flex-1 lg:max-w-xl" />
+            <main className="relative z-10 flex-1 w-full max-w-[1180px] mx-auto flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 sm:gap-10 lg:gap-14 px-4 sm:px-8 lg:px-10 pt-10 sm:pt-14 lg:pt-8 pb-6 min-h-0">
+                <BrandMarkCompact className="lg:hidden w-full" />
+                <LandingHeroPhoto className="hidden lg:block lg:shrink-0" />
 
                 <div
                     aria-hidden={!panelVisible}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, LogOut } from 'lucide-react';
 import { navigation } from '../../config/navigation';
@@ -317,7 +317,6 @@ function NavGroup({ group, onClose, index, can }) {
 
 export default function Sidebar({ mobile, onClose }) {
     const { can, logout } = useAuth();
-    const navigate = useNavigate();
     const { pathname } = useLocation();
     const pageTitle = getPageTitle(pathname);
     const visibleNav = navigation
@@ -336,7 +335,8 @@ export default function Sidebar({ mobile, onClose }) {
     const handleLogout = async () => {
         await logout();
         onClose?.();
-        navigate('/login');
+        // Retour landing publique (même fond) — pas /app/login
+        window.location.href = '/';
     };
 
     return (

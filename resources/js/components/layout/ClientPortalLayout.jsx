@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Suspense } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import { PageFallback, prefetchRoute } from '../../routes/lazyPages';
 import { ClipboardList, Banknote, Scale, ScrollText, LogOut, Moon, Sun, RefreshCw } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
@@ -16,7 +16,6 @@ const tabs = [
 export default function ClientPortalLayout() {
     const { user, logout } = useAuth();
     const { dark, toggle } = useTheme();
-    const navigate = useNavigate();
     const refreshHandlerRef = useRef(null);
     const [refreshing, setRefreshing] = useState(false);
 
@@ -75,7 +74,8 @@ export default function ClientPortalLayout() {
 
     const handleLogout = async () => {
         await logout();
-        navigate('/login');
+        // Retour landing publique (même fond) — pas /app/login
+        window.location.href = '/';
     };
 
     return (
