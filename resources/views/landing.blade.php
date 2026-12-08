@@ -501,16 +501,19 @@
 </div>
 
 <div class="pro-layer" id="loginLayer">
-    <form class="pro-card" id="loginPanel" autocomplete="off">
+    <form class="pro-card" id="loginPanel" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
         <button type="button" class="close" data-close-login aria-label="Fermer">×</button>
         <div class="pro-head">
             <h3>Admin</h3>
             <p class="sub">Accédez à votre espace sécurisé</p>
         </div>
         <div class="alert" id="loginError"></div>
+        {{-- Champs piège : détournent l’autofill navigateur --}}
+        <input type="text" name="username" tabindex="-1" autocomplete="username" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" value="">
+        <input type="password" name="password_fake" tabindex="-1" autocomplete="current-password" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" value="">
         <div class="field">
             <label for="pro-statut">Statut</label>
-            <select id="pro-statut" name="statut">
+            <select id="pro-statut" name="statut" autocomplete="off">
                 <option value="">— Optionnel —</option>
                 <option value="Gerant">Gérant</option>
                 <option value="Assistant">Assistant(e)</option>
@@ -521,11 +524,11 @@
         </div>
         <div class="field">
             <label for="pro-login">Login</label>
-            <input id="pro-login" name="login" type="text" required autocomplete="username" placeholder="Votre login">
+            <input id="pro-login" name="bx_login" type="text" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" readonly onfocus="this.removeAttribute('readonly')" placeholder="Votre login" value="">
         </div>
         <div class="field">
             <label for="pro-pass">Mot de passe</label>
-            <input id="pro-pass" name="password" type="password" required autocomplete="current-password" placeholder="Votre mot de passe">
+            <input id="pro-pass" name="bx_password" type="password" required autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" readonly onfocus="this.removeAttribute('readonly')" placeholder="Votre mot de passe" value="">
         </div>
         <button type="submit" class="btn submit" id="loginSubmit">Se connecter</button>
     </form>
@@ -650,16 +653,38 @@
     var loginError = document.getElementById('loginError');
     var loginSubmit = document.getElementById('loginSubmit');
 
+    function clearLoginForm() {
+        var statutEl = document.getElementById('pro-statut');
+        var loginEl = document.getElementById('pro-login');
+        var passEl = document.getElementById('pro-pass');
+        if (statutEl) statutEl.value = '';
+        if (loginEl) {
+            loginEl.value = '';
+            loginEl.setAttribute('readonly', 'readonly');
+        }
+        if (passEl) {
+            passEl.value = '';
+            passEl.setAttribute('readonly', 'readonly');
+        }
+        loginError.classList.remove('error');
+        loginError.textContent = '';
+    }
     function openLogin(e) {
         if (e) e.preventDefault();
         if (modal.classList.contains('open')) close();
-        loginError.classList.remove('error');
-        loginError.textContent = '';
+        clearLoginForm();
         loginLayer.classList.add('open');
         document.body.style.overflow = 'hidden';
-        setTimeout(function () { document.getElementById('pro-login').focus(); }, 60);
+        setTimeout(function () {
+            var loginEl = document.getElementById('pro-login');
+            if (loginEl) {
+                loginEl.removeAttribute('readonly');
+                loginEl.focus();
+            }
+        }, 60);
     }
     function closeLogin() {
+        clearLoginForm();
         loginLayer.classList.remove('open');
         if (!modal.classList.contains('open')) document.body.style.overflow = '';
     }
@@ -705,6 +730,7 @@
                 sessionStorage.setItem('batixpert_user', JSON.stringify(r.json.user || {}));
                 if (statut) sessionStorage.setItem('batixpert_statut', statut);
                 else sessionStorage.removeItem('batixpert_statut');
+                clearLoginForm();
                 window.location.href = (r.json.user && r.json.user.is_client_portal) ? '/app/portal' : '/app';
                 return;
             }

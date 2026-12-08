@@ -184,18 +184,20 @@ export default function Login() {
 
     useEffect(() => {
         resetFields();
+        setError('');
         const onPageShow = () => {
+            // Retour bfcache / historique : panneau toujours vide
             resetFields();
-            setPanelVisible(true);
             setError('');
+            setPanelVisible(true);
         };
         window.addEventListener('pageshow', onPageShow);
         return () => window.removeEventListener('pageshow', onPageShow);
     }, [resetFields]);
 
     const togglePanel = () => {
-        setShowLogin(false);
-        setShowPassword(false);
+        resetFields();
+        setError('');
         setPanelVisible((v) => !v);
     };
 
@@ -209,17 +211,21 @@ export default function Login() {
 
         hiddenLoginRef.current.value = loginValue;
         hiddenPasswordRef.current.value = password;
-        const credentials = { login: hiddenLoginRef.current.value, password: hiddenPasswordRef.current.value };
-        setLoginValue('');
-        setPassword('');
-        setShowLogin(false);
-        setShowPassword(false);
+        const credentials = {
+            login: hiddenLoginRef.current.value,
+            password: hiddenPasswordRef.current.value,
+            statut,
+        };
+        // Vide immédiatement le panneau — rien n’est mémorisé à l’écran
+        resetFields();
 
         setLoading(true);
         try {
-            const logged = await login(credentials.login, credentials.password, statut);
+            const logged = await login(credentials.login, credentials.password, credentials.statut);
+            resetFields();
             navigate(logged?.is_client_portal ? '/portal' : '/');
         } catch (err) {
+            resetFields();
             setError(
                 err.response?.data?.message
                 || err.response?.data?.errors?.login?.[0]
@@ -228,8 +234,8 @@ export default function Login() {
                 || 'Identifiants incorrects'
             );
         } finally {
-            hiddenLoginRef.current.value = '';
-            hiddenPasswordRef.current.value = '';
+            if (hiddenLoginRef.current) hiddenLoginRef.current.value = '';
+            if (hiddenPasswordRef.current) hiddenPasswordRef.current.value = '';
             setLoading(false);
         }
     };
@@ -302,8 +308,11 @@ export default function Login() {
                                 </div>
 
                                 <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off" {...NO_AUTOFILL}>
-                                    <input type="hidden" name="login" ref={hiddenLoginRef} defaultValue="" />
-                                    <input type="hidden" name="password" ref={hiddenPasswordRef} defaultValue="" />
+                                    {/* Pièges autofill navigateur */}
+                                    <input type="text" name="username" tabIndex={-1} autoComplete="username" aria-hidden="true" className="sr-only" defaultValue="" readOnly />
+                                    <input type="password" name="password" tabIndex={-1} autoComplete="current-password" aria-hidden="true" className="sr-only" defaultValue="" readOnly />
+                                    <input type="hidden" name="bx_login_store" ref={hiddenLoginRef} defaultValue="" autoComplete="off" />
+                                    <input type="hidden" name="bx_pass_store" ref={hiddenPasswordRef} defaultValue="" autoComplete="off" />
 
                                     <AnimatePresence>
                                         {error && (
@@ -324,11 +333,13 @@ export default function Login() {
                                             <BadgeCheck className={`absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none transition-colors ${statutFocused || statut ? 'text-brand-orange' : 'text-slate-400'}`} />
                                             <select
                                                 id="bx-statut"
+                                                name="bx_statut"
                                                 value={statut}
                                                 onChange={(e) => setStatut(e.target.value)}
                                                 onFocus={() => setStatutFocused(true)}
                                                 onBlur={() => setStatutFocused(false)}
                                                 autoComplete="off"
+                                                {...NO_AUTOFILL}
                                                 className={`block w-full appearance-none pl-11 pr-10 py-3 text-sm bg-transparent outline-none cursor-pointer ${
                                                     statut ? 'text-white font-medium' : 'text-slate-400'
                                                 }`}
@@ -348,6 +359,7 @@ export default function Login() {
                                             <User className={`absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none transition-colors ${loginFocused ? 'text-brand-orange' : 'text-slate-400'}`} />
                                             <input
                                                 id="bx-user"
+                                                name="bx_user"
                                                 type={loginInputType}
                                                 value={loginValue}
                                                 onChange={(e) => setLoginValue(e.target.value)}
@@ -357,7 +369,7 @@ export default function Login() {
                                                 onBlur={() => setLoginFocused(false)}
                                                 placeholder="Votre login"
                                                 required
-                                                autoComplete={TEXT_SECURITY_SUPPORTED ? 'off' : 'new-password'}
+                                                autoComplete="off"
                                                 autoCorrect="off"
                                                 autoCapitalize="off"
                                                 spellCheck={false}

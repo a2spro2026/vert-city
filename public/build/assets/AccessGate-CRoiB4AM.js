@@ -1,1 +1,0 @@
-import{o as c}from"./main-DyOORGAj.js";function n({action:e="saisir",children:s,fallback:a=null}){const r=c();return(e==="voir"?r.canView:e==="imprimer"?r.canImprimer:e==="supprimer"?r.canSupprimer:r.canSaisir)?s:a}export{n as A};
