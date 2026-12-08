@@ -257,10 +257,11 @@ export default function Login() {
                 className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
                 style={{ backgroundImage: "url('/images/landing/hero.jpg')" }}
             />
+            {/* Même voile que le hero landing (landing.blade.php .hero::after) */}
             <div
                 className="absolute inset-0 z-[1] pointer-events-none"
                 style={{
-                    background: 'linear-gradient(90deg, rgba(4,28,18,.92) 0%, rgba(5,32,20,.84) 32%, rgba(6,36,24,.55) 52%, rgba(6,36,24,.18) 74%, rgba(6,36,24,.05) 100%)',
+                    background: 'linear-gradient(90deg, rgba(4,28,18,.84) 0%, rgba(8,46,30,.5) 46%, rgba(10,52,32,.16) 100%), linear-gradient(0deg, rgba(4,24,16,.42), transparent 42%)',
                 }}
             />
 
