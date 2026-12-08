@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import { BonAchatsPage, BonChantierPage, BonCommandePage, BonExecutionListPage, BonVentesPage, ChantiersPage, ChargesPage, ChauffeursPage, EtatOuvriersPage, ClientBalancePage, ClientRelancePage, ProspectionPage, ClientRelevePage, Dashboard, DevisFormPage, DevisListPage, FactureAchatsPage, FactureVentesPage, FicheClientPage, FicheFournisseurPage, FicheProduitPage, GenericListPage, HabillageSitePage, ModulePage, PartnersPage, PortalBalancePage, PortalOrdersPage, PortalPaymentsPage, PortalRelevePage, ReglementClientPage, ReglementFactureVentePage, ReglementFournisseurPage, SupplierAnalysisPage, ProfitabilityPage, StockMouvementsPage, ChantierStockMouvementsPage, SupplierBalancePage, SupplierRelevePage, SupplierReliquatPage, TransactionsPage, UserAuthorizationsPage, UsersPage, PageFallback } from './routes/lazyPages';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
@@ -10,18 +10,48 @@ import { firstAllowedPath } from './lib/access';
 import { guard } from './components/RequirePerm';
 import ClientPortalLayout from './components/layout/ClientPortalLayout';
 
-function AuthSpinner() {
+const LANDING_SHELL_STYLE = {
+    backgroundColor: '#06281e',
+    backgroundImage: "url('/images/landing/hero.jpg')",
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+};
+
+/** Fond landing pendant chargement / sortie — pas de flash slate ni autre page. */
+function LandingShell({ children = null }) {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
-            <div className="w-10 h-10 border-4 border-brand-navy border-t-transparent rounded-full animate-spin" />
+        <div className="fixed inset-0 z-[200] flex items-center justify-center" style={LANDING_SHELL_STYLE}>
+            <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                    background: 'linear-gradient(90deg, rgba(4,28,18,.84) 0%, rgba(8,46,30,.5) 46%, rgba(10,52,32,.16) 100%), linear-gradient(0deg, rgba(4,24,16,.42), transparent 42%)',
+                }}
+            />
+            {children}
         </div>
     );
+}
+
+function AuthSpinner() {
+    return (
+        <LandingShell>
+            <div className="relative z-[1] w-10 h-10 border-4 border-[#f3dd9a]/40 border-t-[#f3dd9a] rounded-full animate-spin" />
+        </LandingShell>
+    );
+}
+
+/** Invité : retour immédiat à la landing (évite /app/login qui flash). */
+function GuestToLanding() {
+    useEffect(() => {
+        window.location.replace('/');
+    }, []);
+    return <LandingShell />;
 }
 
 function ProtectedRoute({ children }) {
     const { user, loading, isClientPortal } = useAuth();
     if (loading) return <AuthSpinner />;
-    if (!user) return <Navigate to="/login" replace />;
+    if (!user) return <GuestToLanding />;
     if (isClientPortal) return <Navigate to="/portal" replace />;
     return children;
 }
@@ -52,7 +82,7 @@ function PortalScreen({ perm, children }) {
 function ClientPortalRoute({ children }) {
     const { user, loading, isClientPortal } = useAuth();
     if (loading) return <AuthSpinner />;
-    if (!user) return <Navigate to="/login" replace />;
+    if (!user) return <GuestToLanding />;
     if (!isClientPortal) return <Navigate to="/" replace />;
     return children;
 }

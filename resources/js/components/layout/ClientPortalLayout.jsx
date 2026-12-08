@@ -73,9 +73,7 @@ export default function ClientPortalLayout() {
     };
 
     const handleLogout = async () => {
-        await logout();
-        // Retour landing publique (même fond) — pas /app/login
-        window.location.href = '/';
+        await logout({ redirectTo: '/' });
     };
 
     return (

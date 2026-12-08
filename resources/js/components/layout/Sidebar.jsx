@@ -333,10 +333,8 @@ export default function Sidebar({ mobile, onClose }) {
     const menuGroups = visibleNav.filter((item) => item.id !== 'dashboard');
 
     const handleLogout = async () => {
-        await logout();
         onClose?.();
-        // Retour landing publique (même fond) — pas /app/login
-        window.location.href = '/';
+        await logout({ redirectTo: '/' });
     };
 
     return (

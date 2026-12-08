@@ -66,10 +66,15 @@ export function AuthProvider({ children }) {
         return data.user;
     };
 
-    const logout = async () => {
+    const logout = async ({ redirectTo } = {}) => {
         try { await api.post('/logout'); } catch {}
         invalidateApiCache();
         authStorage.clear();
+        // Redirection dure AVANT setUser(null) : évite le flash de /app/login.
+        if (redirectTo) {
+            window.location.replace(redirectTo);
+            return;
+        }
         setUser(null);
     };
 
