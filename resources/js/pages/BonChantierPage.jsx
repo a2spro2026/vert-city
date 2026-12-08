@@ -1,0 +1,522 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Plus, Minus, Eye, Pencil, Printer, FileText, Trash2, X, RefreshCw, ClipboardList } from 'lucide-react';
+import api from '../lib/api';
+import { downloadPdf, openPrintPreview } from '../lib/printDocument';
+import TableChrome, { tableFilterClass, toolbarBtnPrimary, toolbarBtnGhost } from '../components/TableChrome';
+import DateField from '../components/DateField';
+
+const UNIT_OPTIONS = ['', 'Kg', 'U', 'Sac', 'ML', 'M²', 'M³', 'Tn', 'M'];
+
+const emptyLine = () => ({
+    key: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    designation: '',
+    quantity: '',
+    unit: '',
+});
+
+const emptyForm = {
+    bon_date: '',
+    reference: '',
+    chantier_id: '',
+    ville: '',
+    chef_chantier: '',
+    responsable: '',
+    etat_trav: '',
+};
+
+function Field({ label, children, className = '' }) {
+    return (
+        <div className={`min-w-0 ${className}`}>
+            <label className="field-label field-label-compact">{label}</label>
+            {children}
+        </div>
+    );
+}
+
+const inputClass =
+    'w-full rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white px-2.5 py-2 text-xs outline-none focus:ring-2 focus:ring-brand-navy/30 focus:border-brand-navy transition-all';
+const readOnlyClass =
+    'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 px-2.5 py-2 text-xs cursor-default';
+
+function monthOptions() {
+    const now = new Date();
+    const options = [{ value: '', label: 'Tous les mois' }];
+    for (let i = 0; i < 24; i += 1) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const label = d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+        options.push({ value, label: label.charAt(0).toUpperCase() + label.slice(1) });
+    }
+    return options;
+}
+
+const MONTHS = monthOptions();
+
+function errorMessage(err, fallback) {
+    const data = err.response?.data;
+    const first = data?.errors ? Object.values(data.errors)[0]?.[0] : null;
+    return first || data?.message || fallback;
+}
+
+function buildPrintHtml(row) {
+    const lines = (row.lines || []).map((line) => `
+        <tr><td>${line.designation || '—'}</td><td style="text-align:right">${line.quantity || '0'}</td><td style="text-align:center">${line.unit || '—'}</td></tr>
+    `).join('');
+    return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${row.reference || 'Bon chantier'}</title>
+<style>
+body{font-family:"Segoe UI",Arial,sans-serif;color:#0f172a;margin:0;background:#fff;}
+.sheet{padding:28px 32px;}
+h1{margin:0;font-size:22px;}
+.brand{color:#0c3d2e;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;}
+.gold{color:#c9a24a;}
+.meta{width:100%;border-collapse:collapse;margin-top:18px;}
+.meta th,.meta td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;font-size:13px;}
+.meta th{width:32%;background:#f8fafc;color:#475569;font-size:11px;letter-spacing:.06em;text-transform:uppercase;}
+.lines{width:100%;border-collapse:collapse;margin-top:18px;}
+.lines th,.lines td{border:1px solid #e2e8f0;padding:8px 10px;font-size:13px;}
+.lines th{background:#0c3d2e;color:#fff;text-transform:uppercase;font-size:11px;letter-spacing:.06em;}
+</style></head><body><div class="sheet">
+<p class="brand">Vert <span class="gold">City</span></p>
+<h1>Bon Chantier ${row.reference || ''}</h1>
+<table class="meta">
+<tr><th>Date</th><td>${row.date || '—'}</td></tr>
+<tr><th>N° Bn</th><td>${row.reference || '—'}</td></tr>
+<tr><th>Chantier</th><td>${row.chantier || '—'}</td></tr>
+<tr><th>Ville</th><td>${row.ville || '—'}</td></tr>
+<tr><th>Chef chantier</th><td>${row.chef_chantier || '—'}</td></tr>
+<tr><th>Responsable</th><td>${row.responsable || '—'}</td></tr>
+<tr><th>Etat Trav</th><td>${row.etat_trav || '—'}</td></tr>
+<tr><th>Qté</th><td>${row.qte || '0'}</td></tr>
+<tr><th>U</th><td>${row.unite || '—'}</td></tr>
+</table>
+<table class="lines">
+<thead><tr><th>Désignation</th><th style="text-align:right">Qté</th><th style="text-align:center">U</th></tr></thead>
+<tbody>${lines || '<tr><td colspan="3">—</td></tr>'}</tbody>
+</table>
+</div></body></html>`;
+}
+
+function openPrintable(row) {
+    openPrintPreview(buildPrintHtml(row), {
+        title: `Bon chantier ${row.reference || ''}`,
+        filename: `bon-chantier-${row.reference || row.id}`,
+    });
+}
+
+function ActionBtn({ title, icon: Icon, color = 'slate', onClick }) {
+    const colors = {
+        blue: 'hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-900/30 dark:hover:text-blue-400',
+        amber: 'hover:bg-amber-50 hover:text-amber-600 dark:hover:bg-amber-900/30 dark:hover:text-amber-400',
+        orange: 'hover:bg-orange-50 hover:text-orange-600 dark:hover:bg-orange-900/30 dark:hover:text-orange-400',
+        red: 'hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/30 dark:hover:text-red-400',
+        slate: 'hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200',
+    };
+    return (
+        <button type="button" title={title} onClick={onClick} className={`p-1.5 rounded-lg text-slate-400 transition-colors ${colors[color]}`}>
+            <Icon className="w-3.5 h-3.5" strokeWidth={2} />
+        </button>
+    );
+}
+
+function ViewModal({ row, onClose }) {
+    if (!row) return null;
+    const fields = [
+        ['Date', row.date],
+        ['N° Bn', row.reference],
+        ['Chantier', row.chantier],
+        ['Ville', row.ville],
+        ['Chef chantier', row.chef_chantier],
+        ['Responsable', row.responsable],
+        ['Etat Trav', row.etat_trav],
+        ['Qté', row.qte],
+        ['U', row.unite],
+    ];
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl border border-slate-200 dark:border-slate-700 overflow-hidden" onClick={(e) => e.stopPropagation()}>
+                <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-emerald-600 to-brand-navy">
+                    <div>
+                        <p className="text-[10px] text-emerald-100 uppercase tracking-wider">Bon Chantier</p>
+                        <h3 className="text-white font-bold">{row.reference}</h3>
+                    </div>
+                    <button type="button" onClick={onClose} className="p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10">
+                        <X className="w-4 h-4" />
+                    </button>
+                </div>
+                <div className="p-5 max-h-[70vh] overflow-y-auto space-y-4">
+                    <div className="grid grid-cols-2 gap-3 text-sm">
+                        {fields.map(([label, value]) => (
+                            <div key={label}>
+                                <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">{label}</p>
+                                <p className="font-medium text-slate-800 dark:text-slate-100">{value || '—'}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <table className="w-full text-sm">
+                        <thead>
+                            <tr className="text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-700">
+                                <th className="py-2 text-left">Désignation</th>
+                                <th className="py-2 text-right">Qté</th>
+                                <th className="py-2 text-center">U</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {(row.lines || []).map((line) => (
+                                <tr key={line.id || line.designation} className="border-b border-slate-100 dark:border-slate-800">
+                                    <td className="py-2">{line.designation}</td>
+                                    <td className="py-2 text-right tabular-nums">{line.quantity}</td>
+                                    <td className="py-2 text-center">{line.unit || '—'}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <div className="flex gap-2 px-5 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+                    <button type="button" onClick={() => openPrintable(row)} className="btn-secondary text-xs flex-1">
+                        <Printer className="w-3.5 h-3.5" /> Imprimer
+                    </button>
+                    <button type="button" onClick={onClose} className="btn-primary text-xs flex-1">Fermer</button>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+const lineGrid = 'grid grid-cols-[minmax(0,1fr)_6.5rem_5.25rem_4.75rem] gap-2 items-center';
+const lineInput = `${inputClass} h-9`;
+
+function FormModal({ open, form, lines, chantiers, editing, saving, error, onChange, onChantier, onLine, onAddLine, onRemoveLine, onClose, onSubmit }) {
+    const listRef = useRef(null);
+    const stickToEnd = useRef(false);
+
+    useEffect(() => {
+        if (!stickToEnd.current || !listRef.current) return;
+        stickToEnd.current = false;
+        listRef.current.scrollTop = listRef.current.scrollHeight;
+    }, [lines.length]);
+
+    if (!open) return null;
+
+    const addLine = () => {
+        stickToEnd.current = true;
+        onAddLine();
+    };
+
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700 overflow-hidden" onClick={(e) => e.stopPropagation()}>
+                <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-emerald-600 via-teal-700 to-brand-navy shrink-0">
+                    <h3 className="text-white font-bold text-sm uppercase tracking-wide">
+                        {editing ? `Modifier ${form.reference || ''}` : 'Ajouter bon chantier'}
+                    </h3>
+                    <button type="button" onClick={onClose} className="p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10">
+                        <X className="w-4 h-4" />
+                    </button>
+                </div>
+                <form onSubmit={onSubmit} className="flex flex-col min-h-0">
+                    <div className="p-5 pb-3 space-y-4 shrink-0">
+                        {error && (
+                            <div className="p-3 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm border border-red-100 dark:border-red-800">
+                                {error}
+                            </div>
+                        )}
+                        <div className="grid grid-cols-2 sm:grid-cols-[8.25rem_8.75rem_minmax(0,1.6fr)_minmax(0,1fr)] gap-3">
+                            <Field label="Date">
+                                <DateField required value={form.bon_date} onChange={(value) => onChange('bon_date', value)} className={`${inputClass} min-w-0`} />
+                            </Field>
+                            <Field label="N° Bn">
+                                <input type="text" readOnly value={form.reference || ''} className={`${readOnlyClass} min-w-0`} />
+                            </Field>
+                            <Field label="Chantier">
+                                <select required value={form.chantier_id} onChange={(e) => onChantier(e.target.value)} className={inputClass}>
+                                    <option value="">Choisir</option>
+                                    {chantiers.map((chantier) => (
+                                        <option key={chantier.id} value={chantier.id}>{chantier.titre}</option>
+                                    ))}
+                                </select>
+                            </Field>
+                            <Field label="Ville">
+                                <input type="text" readOnly value={form.ville} className={readOnlyClass} />
+                            </Field>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <Field label="Chef chantier">
+                                <input type="text" readOnly value={form.chef_chantier} className={readOnlyClass} />
+                            </Field>
+                            <Field label="Responsable">
+                                <input type="text" value={form.responsable} onChange={(e) => onChange('responsable', e.target.value)} placeholder="Responsable" className={inputClass} />
+                            </Field>
+                            <Field label="Etat Trav">
+                                <input type="text" value={form.etat_trav} onChange={(e) => onChange('etat_trav', e.target.value)} placeholder="État des travaux" className={inputClass} />
+                            </Field>
+                        </div>
+                        <div className={lineGrid}>
+                            <span className="field-label field-label-compact">Désignation</span>
+                            <span className="field-label field-label-compact">Qté</span>
+                            <span className="field-label field-label-compact">U</span>
+                            <span />
+                        </div>
+                    </div>
+                    <div ref={listRef} className="px-5 max-h-52 overflow-y-auto overscroll-contain space-y-2">
+                        {lines.map((line, index) => (
+                            <div key={line.key} className={lineGrid}>
+                                <input type="text" value={line.designation} onChange={(e) => onLine(line.key, 'designation', e.target.value)} placeholder="Désignation" className={lineInput} />
+                                <input type="number" min="0" step="0.001" value={line.quantity} onChange={(e) => onLine(line.key, 'quantity', e.target.value)} placeholder="0" className={lineInput} />
+                                <select value={line.unit || ''} onChange={(e) => onLine(line.key, 'unit', e.target.value)} className={lineInput}>
+                                    {UNIT_OPTIONS.map((option) => <option key={option || 'u'} value={option}>{option || '—'}</option>)}
+                                </select>
+                                <div className="flex justify-end gap-1">
+                                    {index === lines.length - 1 ? (
+                                        <button type="button" onClick={addLine} title="Ajouter une ligne" className="h-9 w-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center hover:bg-emerald-700">
+                                            <Plus className="w-4 h-4" />
+                                        </button>
+                                    ) : (
+                                        <span className="h-9 w-9 shrink-0" />
+                                    )}
+                                    <button type="button" onClick={() => onRemoveLine(line.key)} title="Supprimer l'article" className="h-9 w-9 rounded-lg bg-red-500 text-white flex items-center justify-center hover:bg-red-600">
+                                        <Minus className="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="flex justify-end gap-2 p-5 shrink-0 border-t border-slate-100 dark:border-slate-800">
+                        <button type="button" onClick={onClose} className="btn-secondary text-xs px-4">Fermer</button>
+                        <button type="submit" disabled={saving} className="btn-primary text-xs px-4">{saving ? '...' : 'Valider'}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
+}
+
+const HEADERS = ['Date', 'N° Bn', 'Chantier', 'Ville', 'Chef chantier', 'Responsable', 'Action'];
+
+export default function BonChantierPage() {
+    const [rows, setRows] = useState([]);
+    const [chantiers, setChantiers] = useState([]);
+    const [filters, setFilters] = useState({ mois: '', chantier: '' });
+    const [form, setForm] = useState(emptyForm);
+    const [lines, setLines] = useState([emptyLine()]);
+    const [nextRef, setNextRef] = useState('');
+    const [modalOpen, setModalOpen] = useState(false);
+    const [editingId, setEditingId] = useState(null);
+    const [viewRow, setViewRow] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState('');
+
+    const load = useCallback(() => {
+        setLoading(true);
+        api.get('/bon-chantiers', { params: filters })
+            .then((r) => setRows(r.data.data ?? []))
+            .catch(() => setRows([]))
+            .finally(() => setLoading(false));
+    }, [filters]);
+
+    useEffect(() => { load(); }, [load]);
+
+    useEffect(() => {
+        api.get('/chantiers').then((r) => setChantiers(r.data.data ?? [])).catch(() => setChantiers([]));
+        api.get('/bon-chantiers/meta').then((r) => setNextRef(r.data.next_ref || '')).catch(() => {});
+    }, []);
+
+    const refreshMeta = () => {
+        api.get('/bon-chantiers/meta').then((r) => setNextRef(r.data.next_ref || '')).catch(() => {});
+    };
+
+    const onChange = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+
+    const onChantier = (id) => {
+        const found = chantiers.find((item) => String(item.id) === String(id));
+        setForm((current) => ({
+            ...current,
+            chantier_id: id,
+            ville: found?.ville || '',
+            chef_chantier: found?.chef_chantier || '',
+        }));
+    };
+
+    const onLine = (key, field, value) => {
+        setLines((current) => current.map((line) => (line.key === key ? { ...line, [field]: value } : line)));
+    };
+
+    const openAjouter = () => {
+        setForm({ ...emptyForm, bon_date: new Date().toISOString().slice(0, 10), reference: nextRef });
+        setLines([emptyLine()]);
+        setEditingId(null);
+        setError('');
+        setModalOpen(true);
+        refreshMeta();
+    };
+
+    const openEdit = (row) => {
+        setForm({
+            bon_date: row.date_raw || '',
+            reference: row.reference || '',
+            chantier_id: row.chantier_id ? String(row.chantier_id) : '',
+            ville: row.ville || '',
+            chef_chantier: row.chef_chantier || '',
+            responsable: row.responsable || '',
+            etat_trav: row.etat_trav || '',
+        });
+        setLines((row.lines || []).length
+            ? row.lines.map((line) => ({ key: `l-${line.id}`, designation: line.designation || '', quantity: line.quantity ?? '', unit: line.unit || '' }))
+            : [emptyLine()]);
+        setEditingId(row.id);
+        setError('');
+        setModalOpen(true);
+    };
+
+    const closeModal = () => {
+        setModalOpen(false);
+        setEditingId(null);
+        setError('');
+    };
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        const payloadLines = lines
+            .map((line) => ({ designation: line.designation.trim(), quantity: line.quantity, unit: line.unit || '' }))
+            .filter((line) => line.designation || line.quantity !== '' || line.unit);
+        if (!payloadLines.length) {
+            setError('Ajoutez au moins une désignation.');
+            return;
+        }
+        setSaving(true);
+        setError('');
+        const payload = {
+            bon_date: form.bon_date,
+            chantier_id: form.chantier_id,
+            responsable: form.responsable || null,
+            etat_trav: form.etat_trav || null,
+            lines: payloadLines.map((line) => ({
+                designation: line.designation,
+                quantity: line.quantity === '' ? 0 : Number(line.quantity),
+                unit: line.unit || null,
+            })),
+        };
+        try {
+            if (editingId) await api.put(`/bon-chantiers/${editingId}`, payload);
+            else await api.post('/bon-chantiers', payload);
+            closeModal();
+            refreshMeta();
+            load();
+        } catch (err) {
+            setError(errorMessage(err, 'Enregistrement impossible'));
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    const handleDelete = async (row) => {
+        if (!window.confirm(`Supprimer le bon ${row.reference} ?`)) return;
+        try {
+            await api.delete(`/bon-chantiers/${row.id}`);
+            load();
+        } catch (err) {
+            window.alert(errorMessage(err, 'Suppression impossible'));
+        }
+    };
+
+    return (
+        <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden gap-3">
+            <ViewModal row={viewRow} onClose={() => setViewRow(null)} />
+            <FormModal
+                open={modalOpen}
+                form={editingId ? form : { ...form, reference: form.reference || nextRef }}
+                lines={lines}
+                chantiers={chantiers}
+                editing={Boolean(editingId)}
+                saving={saving}
+                error={error}
+                onChange={onChange}
+                onChantier={onChantier}
+                onLine={onLine}
+                onAddLine={() => setLines((current) => [...current, emptyLine()])}
+                onRemoveLine={(key) => setLines((current) => (current.length <= 1 ? [emptyLine()] : current.filter((line) => line.key !== key)))}
+                onClose={closeModal}
+                onSubmit={handleSubmit}
+            />
+
+            <TableChrome
+                title="Bon Chantier"
+                count={rows.length}
+                tone="emerald"
+                visibility={{ showActions: true, showFilters: true, showKpi: false }}
+                actions={(
+                    <>
+                        <button type="button" onClick={openAjouter} className={toolbarBtnPrimary}>
+                            <Plus className="w-4 h-4" /> Ajouter
+                        </button>
+                        <button type="button" onClick={load} disabled={loading} className={toolbarBtnGhost} title="Actualiser">
+                            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                        </button>
+                    </>
+                )}
+                filters={(
+                    <>
+                        <select value={filters.mois} onChange={(e) => setFilters((current) => ({ ...current, mois: e.target.value }))} className={`${tableFilterClass} w-40`} title="Mois">
+                            {MONTHS.map((option) => <option key={option.value || 'all'} value={option.value}>{option.label}</option>)}
+                        </select>
+                        <input
+                            value={filters.chantier}
+                            onChange={(e) => setFilters((current) => ({ ...current, chantier: e.target.value }))}
+                            placeholder="Chantier"
+                            className={`${tableFilterClass} w-44`}
+                            title="Chantier"
+                        />
+                    </>
+                )}
+            >
+                <div className="min-w-0 flex-1 overflow-auto">
+                    <table className="w-full text-sm min-w-[920px]">
+                        <thead>
+                            <tr className="bg-gradient-to-r from-slate-100 via-slate-200/90 to-slate-100 dark:from-slate-800 dark:via-slate-700/80 dark:to-slate-800 border-b-2 border-slate-300 dark:border-slate-600">
+                                {HEADERS.map((header) => (
+                                    <th key={header} className="px-3 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300 whitespace-nowrap text-center">{header}</th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                            {loading ? (
+                                [...Array(4)].map((_, i) => (
+                                    <tr key={i}>{HEADERS.map((header) => (
+                                        <td key={header} className="px-3 py-3 text-center"><div className="h-4 bg-slate-200 dark:bg-slate-700 rounded animate-pulse mx-auto max-w-[80px]" /></td>
+                                    ))}</tr>
+                                ))
+                            ) : rows.length ? (
+                                rows.map((row) => (
+                                    <tr key={row.id} className="hover:bg-emerald-50/40 dark:hover:bg-slate-800/40 transition-colors">
+                                        <td className="px-3 py-2.5 text-center text-slate-600 dark:text-slate-300">{row.date || '—'}</td>
+                                        <td className="px-3 py-2.5 text-center font-semibold text-slate-800 dark:text-white">{row.reference || '—'}</td>
+                                        <td className="px-3 py-2.5 text-center font-medium text-slate-800 dark:text-white">{row.chantier || '—'}</td>
+                                        <td className="px-3 py-2.5 text-center">{row.ville || '—'}</td>
+                                        <td className="px-3 py-2.5 text-center">{row.chef_chantier || '—'}</td>
+                                        <td className="px-3 py-2.5 text-center">{row.responsable || '—'}</td>
+                                        <td className="px-3 py-2.5">
+                                            <div className="flex items-center justify-center gap-0.5">
+                                                <ActionBtn title="Voir" icon={Eye} color="blue" onClick={() => setViewRow(row)} />
+                                                <ActionBtn title="Modifier" icon={Pencil} color="amber" onClick={() => openEdit(row)} />
+                                                <ActionBtn title="Imprimer" icon={Printer} color="slate" onClick={() => openPrintable(row)} />
+                                                <ActionBtn title="PDF" icon={FileText} color="orange" onClick={() => downloadPdf(buildPrintHtml(row), { title: `Bon chantier ${row.reference || ''}`, filename: `bon-chantier-${row.reference || row.id}` })} />
+                                                <ActionBtn title="Supprimer" icon={Trash2} color="red" onClick={() => handleDelete(row)} />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td colSpan={HEADERS.length} className="px-4 py-14 text-center text-slate-400">
+                                        <ClipboardList className="w-6 h-6 mx-auto mb-2 opacity-50" />
+                                        Aucun bon chantier
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </TableChrome>
+        </div>
+    );
+}
